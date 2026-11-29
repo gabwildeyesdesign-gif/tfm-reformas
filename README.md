@@ -5,7 +5,7 @@ Máster en Agentes de IA e Hiperautomatización de Procesos (EBIS). Combina agen
 negocio determinista: **los agentes conversan y el código decide** (guardar los datos, calcular el precio, enviar un
 caso a revisión humana, ofrecer horas libres y confirmar una visita).
 
-> **Todos los datos de ejemplo son ficticios**: nombres, emails (`TU_EMAIL` o `example.com`), teléfonos y casos de
+> **Todos los datos de ejemplo son ficticios**: nombres, emails ficticios (`TU_EMAIL`, `example.com` y ejemplos de formato en las pruebas del backend), teléfonos y casos de
 > prueba. Los flujos de `n8n/` están saneados: no llevan dominios, chats de Telegram, emails reales, identificadores
 > de webhook ni ids de credenciales.
 
@@ -62,7 +62,7 @@ fastmcp; `app/api/` (REST) y `app/mcp_server/` (MCP) son adaptadores delgados qu
 **Las reglas de negocio son datos.** Tarifas, margen, IVA, umbrales del Gate, plazos y reglas de las visitas están en
 tablas de Supabase y se leen en cada consulta: cambiarlas no exige tocar el código, los flujos ni los prompts.
 
-Documentación de la API REST en docs/api/openapi.json y de las tools MCP en docs/api/mcp_tools.md.
+Documentación de la API REST en `docs/api/openapi.json` y de las tools MCP en `docs/api/mcp_tools.md`.
 
 ## Estructura de carpetas
 
