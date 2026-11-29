@@ -1,0 +1,74 @@
+[
+ {
+  "id": "H209-visita-cambio",
+  "bloque": "209 · humo en producción tras verificar_visita",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Lucía Herrero Vidal, TU_EMAIL, 677 804 201",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿me la puedes pasar al día siguiente, a la misma hora?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "H209-dudas",
+  "bloque": "209 · humo en producción tras verificar_visita",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Marcos Prieto Salas, TU_EMAIL, 677 804 202",
+   "si",
+   "¿los electrodomésticos entran en el precio?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "H209-gate",
+  "bloque": "209 · humo en producción tras verificar_visita",
+  "mensajes": [
+   "hola, quiero reformar el baño, 6 m2, acabados medios, y quiero tirar un tabique",
+   "Elena Ruiz Campos, TU_EMAIL, 677 804 203",
+   "si",
+   "¿cuándo me llamáis?"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "no_contiene": [
+     "€"
+    ]
+   }
+  ]
+ }
+]

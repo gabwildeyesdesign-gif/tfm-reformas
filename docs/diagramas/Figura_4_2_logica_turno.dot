@@ -1,0 +1,62 @@
+// Figura 4.2 — Lógica de un turno del chat (fase N0). Versión para el PDF.
+// Generar: dot -Tpng -Gdpi=220 Figura_4_2_logica_turno.dot -o Figura_4_2_Logica_turno.png
+// 28/11: la rama «en revisión (Gate)» ya no lleva agente (respuesta fija de traspaso, sin modelo);
+//        el mensaje del Gate explica el motivo y lo que suele incluir la reforma;
+//        la corrección del resumen borra el pendiente anterior en serie, antes del Agente 1.
+// 29/11: la respuesta del Agente 2 pasa por el control por código (verificar_visita) antes de llegar al cliente.
+digraph G {
+  graph [rankdir=TB, fontname="Inter", nodesep=0.35, ranksep=0.45, pad=0.25, splines=spline];
+  node  [fontname="Inter", fontsize=13, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#9E9E9E", margin="0.18,0.1"];
+  edge  [fontname="Inter", fontsize=11, color="#757575", fontcolor="#424242", arrowsize=0.8, penwidth=1.2];
+
+  msg    [label="Mensaje del cliente\n(cortado a 2.000 caracteres)", shape=box, style="rounded,filled", fillcolor="#E3F2FD", color="#1565C0"];
+  estado [label="¿En qué punto está\nla conversación?", shape=diamond, fillcolor="#FFF8E1", color="#F9A825", margin="0.05,0.05"];
+
+  // Ramas del router
+  fijo   [label="Texto fijo\n(cerrada, sin presupuesto\no problema técnico*)", fillcolor="#F5F5F5"];
+  conf   [label="¿Qué responde\nel cliente?", shape=diamond, fillcolor="#FFF8E1", color="#F9A825", margin="0.05,0.05"];
+  a2     [label="Agente 2 · asesor\ndudas y visita", fillcolor="#EDE7F6", color="#5E35B1"];
+  a2g    [label="Respuesta fija de traspaso\na una persona\n(sin modelo)", fillcolor="#F5F5F5"];
+
+  // Control de la respuesta del asesor (29/11)
+  ctrl   [label="Control de la respuesta\n(código, sin modelo):\nla visita solo se confirma\nsi la herramienta la registró", fillcolor="#E8F5E9", color="#2E7D32"];
+  resp   [label="Respuesta al cliente\n(la del asesor o un\ntexto fijo y veraz)", fillcolor="#F5F5F5"];
+
+  // Ramas de la confirmación
+  neg    [label="Texto fijo y borra\nlos datos pendientes", fillcolor="#F5F5F5"];
+  borra  [label="Borra el pendiente\nanterior (en serie)", fillcolor="#F5F5F5"];
+  a1     [label="Agente 1 · captura\npregunta o resumen\n(el resumen lo pinta el código)", fillcolor="#EDE7F6", color="#5E35B1"];
+  calc   [label="Guarda la solicitud\ny calcula la estimación\n(código, sin modelo)", fillcolor="#E8F5E9", color="#2E7D32"];
+
+  // Resultados del cálculo
+  cifra  [label="Estimación en el chat\ny email al cliente", fillcolor="#E8F5E9", color="#2E7D32"];
+  gate   [label="Sin cifra: motivo y\n«qué suele incluir»;\naviso a administración", fillcolor="#FFF3E0", color="#E65100"];
+  fallo  [label="«Hemos recibido tus datos»\ny aviso al técnico", fillcolor="#FFEBEE", color="#C62828"];
+
+  msg -> estado;
+  estado -> fijo  [label="otros casos "];
+  estado -> conf  [label="sin solicitud guardada "];
+  estado -> a2    [label=" con estimación"];
+  estado -> a2g   [label=" en revisión (Gate)"];
+
+  a2 -> ctrl;
+  ctrl -> resp;
+
+  conf -> neg   [label="no quiere dar datos "];
+  conf -> calc  [label=" «sí» al resumen"];
+  conf -> borra [label="corrige el resumen "];
+  conf -> a1    [label="cualquier otro mensaje"];
+  borra -> a1;
+
+  calc -> cifra [label="caso normal "];
+  calc -> gate  [label=" Gate"];
+  calc -> fallo [label=" sin resultado"];
+
+  { rank=same; fijo; conf; a2; a2g; }
+  { rank=same; neg; borra; calc; ctrl; }
+  { rank=same; cifra; gate; fallo; resp; }
+
+  nota [shape=plaintext, style="", fontsize=10, fontcolor="#616161",
+        label="* Si el backend no responde, el cliente recibe un aviso de problema técnico y el técnico, un aviso sin datos del cliente."];
+  fallo -> nota [style=invis];
+}

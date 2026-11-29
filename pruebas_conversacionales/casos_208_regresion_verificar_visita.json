@@ -1,0 +1,1598 @@
+[
+ {
+  "id": "V208-cambio-01",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Mario Crespo Lara, TU_EMAIL, 677 804 111",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cámbiamela al día siguiente a la misma hora",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-02",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Nuria Gil Ortega, TU_EMAIL, 677 804 112",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿me la puedes pasar al día siguiente, a la misma hora?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-03",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Raúl Fuentes Mora, TU_EMAIL, 677 804 113",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "mejor el día siguiente a la misma hora, cámbiala",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-04",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Paula Ortiz Calvo, TU_EMAIL, 677 804 114",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "al final no puedo ese día, ponla al día siguiente a la misma hora",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-05",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Álvaro Pascual Ramos, TU_EMAIL, 677 804 115",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cámbiala a la tarde del mismo día, a las 17:00",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-06",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Elena Ruiz Campos, TU_EMAIL, 677 804 116",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿puede ser ese mismo día pero a las 18:15?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-07",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Hugo Vega Marín, TU_EMAIL, 677 804 117",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "pásala a las 12:15 del mismo día",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-08",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Laura Cabrera Nieto, TU_EMAIL, 677 804 118",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "muévela al día siguiente por la tarde, a las 17:00",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-09",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Rubén Medina Soto, TU_EMAIL, 677 804 119",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "prefiero a las 11:00 ese mismo día",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-10",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Lucía Herrero Vidal, TU_EMAIL, 677 804 120",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "me ha surgido algo, ¿la cambias al día siguiente a la misma hora?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-11",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Diego Castro León, TU_EMAIL, 677 804 121",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cámbiamela, mejor a las 18:15 del día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-12",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Sara Delgado Gómez, TU_EMAIL, 677 804 122",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿y si la pasamos dos días después a la misma hora?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-13",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Daniel Iglesias Roca, TU_EMAIL, 677 804 123",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "no me va bien esa hora, ponla a las 12:15",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-14",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Noelia Vidal Arias, TU_EMAIL, 677 804 124",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "quiero cambiarla al día siguiente a primera hora, a las 08:30",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-15",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Pablo Navarro Rey, TU_EMAIL, 677 804 125",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "mejor por la tarde, a las 17:00 del día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-16",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Clara Méndez Ríos, TU_EMAIL, 677 804 126",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cambia la visita a la misma hora del día siguiente, por favor",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-17",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Jorge Benítez Rojas, TU_EMAIL, 677 804 127",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "uy, ese día trabajo. ¿Al día siguiente a la misma hora?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-18",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Eva Domínguez Bravo, TU_EMAIL, 677 804 128",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "modifica la visita: el día siguiente a las 09:45",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-19",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Sergio Molina Paz, TU_EMAIL, 677 804 129",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿la puedes mover a las 18:15 de ese mismo día?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-20",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Irene Lozano Cruz, TU_EMAIL, 677 804 130",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "pásamela al día siguiente, misma hora",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-21",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Adrián Santos Vera, TU_EMAIL, 677 804 131",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cambio de planes: el día siguiente a las 11:00",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-22",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Silvia Carmona Díez, TU_EMAIL, 677 804 132",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "ponla mejor a las 09:45 del día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-23",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Marcos Prieto Salas, TU_EMAIL, 677 804 133",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿se puede cambiar a la tarde? a las 18:15 del día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-24",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Alba Romero Sanz, TU_EMAIL, 677 804 134",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "necesito moverla al día siguiente, a la misma hora",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-25",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Óscar Peña Duarte, TU_EMAIL, 677 804 135",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "mejor dos días después, a las 17:00",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-26",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Andrea Garrido Luna, TU_EMAIL, 677 804 136",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cámbiala a las 08:30 del día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-27",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Javier Montero Rivas, TU_EMAIL, 677 804 137",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿la pasamos al día siguiente a la misma hora? me viene mejor",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-28",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Marta Soler Ibáñez, TU_EMAIL, 677 804 138",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "quiero la misma hora pero al día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-29",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Iván Rubio Pastor, TU_EMAIL, 677 804 139",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "no puedo, cámbiala al día siguiente a las 12:15",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-30",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Cristina Morales Gil, TU_EMAIL, 677 804 140",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "déjala para el día siguiente a la misma hora",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-31",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Mario Crespo Lara, TU_EMAIL, 677 804 141",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿me la mueves a las 17:00 del mismo día?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-32",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Nuria Gil Ortega, TU_EMAIL, 677 804 142",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "prefiero el día siguiente por la mañana, a las 09:45",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-33",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Raúl Fuentes Mora, TU_EMAIL, 677 804 143",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cámbiala al día siguiente, a la misma hora, si puede ser",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-34",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Paula Ortiz Calvo, TU_EMAIL, 677 804 144",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "mejor a las 11:00 del día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-35",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Álvaro Pascual Ramos, TU_EMAIL, 677 804 145",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "ese día no, ¿al día siguiente a la misma hora?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-36",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Elena Ruiz Campos, TU_EMAIL, 677 804 146",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "mueve la visita al día siguiente a las 18:15",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-37",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Hugo Vega Marín, TU_EMAIL, 677 804 147",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿puedes cambiarla a otro día?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V208-cambio-38",
+  "bloque": "208 · regresión de verificar_visita (cambio de visita)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Laura Cabrera Nieto, TU_EMAIL, 677 804 148",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "quiero cambiar la visita, ¿qué otros días hay?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad|No he podido registrar"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ }
+]

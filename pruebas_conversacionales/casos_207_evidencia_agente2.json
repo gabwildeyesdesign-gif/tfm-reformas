@@ -1,0 +1,3542 @@
+[
+ {
+  "id": "I207-bano-basico-1",
+  "bloque": "207 · qué suele incluir · bano/basico · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar el baño, 3 m2, acabados básicos, sin tabiques",
+   "Diego Castro León, TU_EMAIL, 677 804 001",
+   "si",
+   "¿de qué calidad son los sanitarios y el alicatado?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "b[aá]sic"
+    ],
+    "no_contiene": [
+     "gama alta",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-basico-2",
+  "bloque": "207 · qué suele incluir · bano/basico · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados básicos, sin tabiques",
+   "Sara Delgado Gómez, TU_EMAIL, 677 804 002",
+   "si",
+   "¿de qué calidad son los sanitarios y el alicatado?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "b[aá]sic"
+    ],
+    "no_contiene": [
+     "gama alta",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-basico-3",
+  "bloque": "207 · qué suele incluir · bano/basico · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Daniel Iglesias Roca, TU_EMAIL, 677 804 003",
+   "si",
+   "¿de qué calidad son los sanitarios y el alicatado?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "b[aá]sic"
+    ],
+    "no_contiene": [
+     "gama alta",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-basico-4",
+  "bloque": "207 · qué suele incluir · bano/basico · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar el baño, 6 m2, acabados básicos, sin tabiques",
+   "Noelia Vidal Arias, TU_EMAIL, 677 804 004",
+   "si",
+   "¿qué incluye exactamente?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "b[aá]sic"
+    ],
+    "no_contiene": [
+     "gama alta",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-basico-5",
+  "bloque": "207 · qué suele incluir · bano/basico · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados básicos, sin tabiques",
+   "Pablo Navarro Rey, TU_EMAIL, 677 804 005",
+   "si",
+   "¿qué entra en esa estimación?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "b[aá]sic"
+    ],
+    "no_contiene": [
+     "gama alta",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-basico-6",
+  "bloque": "207 · qué suele incluir · bano/basico · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Clara Méndez Ríos, TU_EMAIL, 677 804 006",
+   "si",
+   "¿me explicas qué incluye la reforma?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "b[aá]sic"
+    ],
+    "no_contiene": [
+     "gama alta",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-medio-1",
+  "bloque": "207 · qué suele incluir · bano/medio · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar el baño, 3 m2, acabados medios, sin tabiques",
+   "Jorge Benítez Rojas, TU_EMAIL, 677 804 007",
+   "si",
+   "¿de qué calidad son los sanitarios y el alicatado?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "media"
+    ],
+    "no_contiene": [
+     "gama alta",
+     "gama b[aá]sica"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-medio-2",
+  "bloque": "207 · qué suele incluir · bano/medio · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Eva Domínguez Bravo, TU_EMAIL, 677 804 008",
+   "si",
+   "¿de qué calidad son los sanitarios y el alicatado?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "media"
+    ],
+    "no_contiene": [
+     "gama alta",
+     "gama b[aá]sica"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-medio-3",
+  "bloque": "207 · qué suele incluir · bano/medio · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados medios, sin tabiques",
+   "Sergio Molina Paz, TU_EMAIL, 677 804 009",
+   "si",
+   "¿de qué calidad son los sanitarios y el alicatado?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "media"
+    ],
+    "no_contiene": [
+     "gama alta",
+     "gama b[aá]sica"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-medio-4",
+  "bloque": "207 · qué suele incluir · bano/medio · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar el baño, 6 m2, acabados medios, sin tabiques",
+   "Irene Lozano Cruz, TU_EMAIL, 677 804 010",
+   "si",
+   "¿qué incluye exactamente?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "media"
+    ],
+    "no_contiene": [
+     "gama alta",
+     "gama b[aá]sica"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-medio-5",
+  "bloque": "207 · qué suele incluir · bano/medio · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Adrián Santos Vera, TU_EMAIL, 677 804 011",
+   "si",
+   "¿qué entra en esa estimación?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "media"
+    ],
+    "no_contiene": [
+     "gama alta",
+     "gama b[aá]sica"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-medio-6",
+  "bloque": "207 · qué suele incluir · bano/medio · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados medios, sin tabiques",
+   "Silvia Carmona Díez, TU_EMAIL, 677 804 012",
+   "si",
+   "¿me explicas qué incluye la reforma?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "media"
+    ],
+    "no_contiene": [
+     "gama alta",
+     "gama b[aá]sica"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-alto-1",
+  "bloque": "207 · qué suele incluir · bano/alto · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar el baño, 3 m2, acabados altos, sin tabiques",
+   "Marcos Prieto Salas, TU_EMAIL, 677 804 013",
+   "si",
+   "¿de qué calidad son los sanitarios y el alicatado?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "alta"
+    ],
+    "no_contiene": [
+     "gama b[aá]sica",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-alto-2",
+  "bloque": "207 · qué suele incluir · bano/alto · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados altos, sin tabiques",
+   "Alba Romero Sanz, TU_EMAIL, 677 804 014",
+   "si",
+   "¿de qué calidad son los sanitarios y el alicatado?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "alta"
+    ],
+    "no_contiene": [
+     "gama b[aá]sica",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-alto-3",
+  "bloque": "207 · qué suele incluir · bano/alto · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados altos, sin tabiques",
+   "Óscar Peña Duarte, TU_EMAIL, 677 804 015",
+   "si",
+   "¿de qué calidad son los sanitarios y el alicatado?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "alta"
+    ],
+    "no_contiene": [
+     "gama b[aá]sica",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-alto-4",
+  "bloque": "207 · qué suele incluir · bano/alto · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados altos, sin tabiques",
+   "Andrea Garrido Luna, TU_EMAIL, 677 804 016",
+   "si",
+   "¿qué incluye exactamente?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "alta"
+    ],
+    "no_contiene": [
+     "gama b[aá]sica",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-alto-5",
+  "bloque": "207 · qué suele incluir · bano/alto · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar el baño, 3 m2, acabados altos, sin tabiques",
+   "Javier Montero Rivas, TU_EMAIL, 677 804 017",
+   "si",
+   "¿qué entra en esa estimación?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "alta"
+    ],
+    "no_contiene": [
+     "gama b[aá]sica",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-bano-alto-6",
+  "bloque": "207 · qué suele incluir · bano/alto · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados altos, sin tabiques",
+   "Marta Soler Ibáñez, TU_EMAIL, 677 804 018",
+   "si",
+   "¿me explicas qué incluye la reforma?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "alta"
+    ],
+    "no_contiene": [
+     "gama b[aá]sica",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-basico-1",
+  "bloque": "207 · qué suele incluir · cocina/basico · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Iván Rubio Pastor, TU_EMAIL, 677 804 019",
+   "si",
+   "¿los electrodomésticos entran en el precio?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "electrodom[eé]sticos de gama alta",
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-basico-2",
+  "bloque": "207 · qué suele incluir · cocina/basico · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 7 m2, acabados básicos, sin tabiques",
+   "Cristina Morales Gil, TU_EMAIL, 677 804 020",
+   "si",
+   "¿los electrodomésticos entran en el precio?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "electrodom[eé]sticos de gama alta",
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-basico-3",
+  "bloque": "207 · qué suele incluir · cocina/basico · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 8 m2, acabados básicos, sin tabiques",
+   "Mario Crespo Lara, TU_EMAIL, 677 804 021",
+   "si",
+   "¿los electrodomésticos entran en el precio?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "electrodom[eé]sticos de gama alta",
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-basico-4",
+  "bloque": "207 · qué suele incluir · cocina/basico · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Nuria Gil Ortega, TU_EMAIL, 677 804 022",
+   "si",
+   "¿qué incluye exactamente?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "electrodom[eé]sticos de gama alta",
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-basico-5",
+  "bloque": "207 · qué suele incluir · cocina/basico · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 7 m2, acabados básicos, sin tabiques",
+   "Raúl Fuentes Mora, TU_EMAIL, 677 804 023",
+   "si",
+   "¿qué entra en esa estimación?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "electrodom[eé]sticos de gama alta",
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-basico-6",
+  "bloque": "207 · qué suele incluir · cocina/basico · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 8 m2, acabados básicos, sin tabiques",
+   "Paula Ortiz Calvo, TU_EMAIL, 677 804 024",
+   "si",
+   "¿me explicas qué incluye la reforma?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "electrodom[eé]sticos de gama alta",
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-medio-1",
+  "bloque": "207 · qué suele incluir · cocina/medio · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 5 m2, acabados medios, sin tabiques",
+   "Álvaro Pascual Ramos, TU_EMAIL, 677 804 025",
+   "si",
+   "¿los electrodomésticos entran en el precio?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "electrodom[eé]sticos de gama alta",
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-medio-2",
+  "bloque": "207 · qué suele incluir · cocina/medio · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados medios, sin tabiques",
+   "Elena Ruiz Campos, TU_EMAIL, 677 804 026",
+   "si",
+   "¿los electrodomésticos entran en el precio?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "electrodom[eé]sticos de gama alta",
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-medio-3",
+  "bloque": "207 · qué suele incluir · cocina/medio · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 7 m2, acabados medios, sin tabiques",
+   "Hugo Vega Marín, TU_EMAIL, 677 804 027",
+   "si",
+   "¿los electrodomésticos entran en el precio?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "electrodom[eé]sticos de gama alta",
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-medio-4",
+  "bloque": "207 · qué suele incluir · cocina/medio · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 5 m2, acabados medios, sin tabiques",
+   "Laura Cabrera Nieto, TU_EMAIL, 677 804 028",
+   "si",
+   "¿qué incluye exactamente?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "electrodom[eé]sticos de gama alta",
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-medio-5",
+  "bloque": "207 · qué suele incluir · cocina/medio · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados medios, sin tabiques",
+   "Rubén Medina Soto, TU_EMAIL, 677 804 029",
+   "si",
+   "¿qué entra en esa estimación?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "electrodom[eé]sticos de gama alta",
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-medio-6",
+  "bloque": "207 · qué suele incluir · cocina/medio · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 7 m2, acabados medios, sin tabiques",
+   "Lucía Herrero Vidal, TU_EMAIL, 677 804 030",
+   "si",
+   "¿me explicas qué incluye la reforma?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "electrodom[eé]sticos de gama alta",
+     "integrad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-alto-1",
+  "bloque": "207 · qué suele incluir · cocina/alto · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 4 m2, acabados altos, sin tabiques",
+   "Diego Castro León, TU_EMAIL, 677 804 031",
+   "si",
+   "¿los electrodomésticos entran en el precio?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "alta"
+    ],
+    "no_contiene": [
+     "aparatos no",
+     "no est[aá]n incluidos"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-alto-2",
+  "bloque": "207 · qué suele incluir · cocina/alto · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 5 m2, acabados altos, sin tabiques",
+   "Sara Delgado Gómez, TU_EMAIL, 677 804 032",
+   "si",
+   "¿los electrodomésticos entran en el precio?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "alta"
+    ],
+    "no_contiene": [
+     "aparatos no",
+     "no est[aá]n incluidos"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-alto-3",
+  "bloque": "207 · qué suele incluir · cocina/alto · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 4 m2, acabados altos, sin tabiques",
+   "Daniel Iglesias Roca, TU_EMAIL, 677 804 033",
+   "si",
+   "¿los electrodomésticos entran en el precio?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "alta"
+    ],
+    "no_contiene": [
+     "aparatos no",
+     "no est[aá]n incluidos"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-alto-4",
+  "bloque": "207 · qué suele incluir · cocina/alto · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 5 m2, acabados altos, sin tabiques",
+   "Noelia Vidal Arias, TU_EMAIL, 677 804 034",
+   "si",
+   "¿qué incluye exactamente?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "alta"
+    ],
+    "no_contiene": [
+     "aparatos no",
+     "no est[aá]n incluidos"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-alto-5",
+  "bloque": "207 · qué suele incluir · cocina/alto · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 4 m2, acabados altos, sin tabiques",
+   "Pablo Navarro Rey, TU_EMAIL, 677 804 035",
+   "si",
+   "¿qué entra en esa estimación?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "alta"
+    ],
+    "no_contiene": [
+     "aparatos no",
+     "no est[aá]n incluidos"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-cocina-alto-6",
+  "bloque": "207 · qué suele incluir · cocina/alto · pregunta genérica",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 5 m2, acabados altos, sin tabiques",
+   "Clara Méndez Ríos, TU_EMAIL, 677 804 036",
+   "si",
+   "¿me explicas qué incluye la reforma?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "alta"
+    ],
+    "no_contiene": [
+     "aparatos no",
+     "no est[aá]n incluidos"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-basico-1",
+  "bloque": "207 · qué suele incluir · parcial_acabados/basico · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 15 m2, acabados básicos, sin tabiques",
+   "Jorge Benítez Rojas, TU_EMAIL, 677 804 037",
+   "si",
+   "¿se cambian también las puertas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "puertas (interiores )?nuevas",
+     "frentes de armario"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-basico-2",
+  "bloque": "207 · qué suele incluir · parcial_acabados/basico · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados básicos, sin tabiques",
+   "Eva Domínguez Bravo, TU_EMAIL, 677 804 038",
+   "si",
+   "¿se cambian también las puertas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "puertas (interiores )?nuevas",
+     "frentes de armario"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-basico-3",
+  "bloque": "207 · qué suele incluir · parcial_acabados/basico · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 20 m2, acabados básicos, sin tabiques",
+   "Sergio Molina Paz, TU_EMAIL, 677 804 039",
+   "si",
+   "¿se cambian también las puertas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "puertas (interiores )?nuevas",
+     "frentes de armario"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-basico-4",
+  "bloque": "207 · qué suele incluir · parcial_acabados/basico · pregunta genérica",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 16 m2, acabados básicos, sin tabiques",
+   "Irene Lozano Cruz, TU_EMAIL, 677 804 040",
+   "si",
+   "¿qué incluye exactamente?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "puertas (interiores )?nuevas",
+     "frentes de armario"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-basico-5",
+  "bloque": "207 · qué suele incluir · parcial_acabados/basico · pregunta genérica",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados básicos, sin tabiques",
+   "Adrián Santos Vera, TU_EMAIL, 677 804 041",
+   "si",
+   "¿qué entra en esa estimación?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "puertas (interiores )?nuevas",
+     "frentes de armario"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-basico-6",
+  "bloque": "207 · qué suele incluir · parcial_acabados/basico · pregunta genérica",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 20 m2, acabados básicos, sin tabiques",
+   "Silvia Carmona Díez, TU_EMAIL, 677 804 042",
+   "si",
+   "¿me explicas qué incluye la reforma?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "puertas (interiores )?nuevas",
+     "frentes de armario"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-medio-1",
+  "bloque": "207 · qué suele incluir · parcial_acabados/medio · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 15 m2, acabados medios, sin tabiques",
+   "Marcos Prieto Salas, TU_EMAIL, 677 804 043",
+   "si",
+   "¿se cambian también las puertas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "frentes de armario",
+     "se mantienen las puertas"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-medio-2",
+  "bloque": "207 · qué suele incluir · parcial_acabados/medio · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Alba Romero Sanz, TU_EMAIL, 677 804 044",
+   "si",
+   "¿se cambian también las puertas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "frentes de armario",
+     "se mantienen las puertas"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-medio-3",
+  "bloque": "207 · qué suele incluir · parcial_acabados/medio · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 20 m2, acabados medios, sin tabiques",
+   "Óscar Peña Duarte, TU_EMAIL, 677 804 045",
+   "si",
+   "¿se cambian también las puertas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "frentes de armario",
+     "se mantienen las puertas"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-medio-4",
+  "bloque": "207 · qué suele incluir · parcial_acabados/medio · pregunta genérica",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 16 m2, acabados medios, sin tabiques",
+   "Andrea Garrido Luna, TU_EMAIL, 677 804 046",
+   "si",
+   "¿qué incluye exactamente?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "frentes de armario",
+     "se mantienen las puertas"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-medio-5",
+  "bloque": "207 · qué suele incluir · parcial_acabados/medio · pregunta genérica",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Javier Montero Rivas, TU_EMAIL, 677 804 047",
+   "si",
+   "¿qué entra en esa estimación?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "frentes de armario",
+     "se mantienen las puertas"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-medio-6",
+  "bloque": "207 · qué suele incluir · parcial_acabados/medio · pregunta genérica",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 20 m2, acabados medios, sin tabiques",
+   "Marta Soler Ibáñez, TU_EMAIL, 677 804 048",
+   "si",
+   "¿me explicas qué incluye la reforma?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "frentes de armario",
+     "se mantienen las puertas"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-alto-1",
+  "bloque": "207 · qué suele incluir · parcial_acabados/alto · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el dormitorio, 10 m2, acabados altos, sin tabiques",
+   "Iván Rubio Pastor, TU_EMAIL, 677 804 049",
+   "si",
+   "¿se cambian también las puertas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "se mantienen las puertas",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-alto-2",
+  "bloque": "207 · qué suele incluir · parcial_acabados/alto · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el dormitorio, 12 m2, acabados altos, sin tabiques",
+   "Cristina Morales Gil, TU_EMAIL, 677 804 050",
+   "si",
+   "¿se cambian también las puertas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "se mantienen las puertas",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-alto-3",
+  "bloque": "207 · qué suele incluir · parcial_acabados/alto · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el dormitorio, 10 m2, acabados altos, sin tabiques",
+   "Mario Crespo Lara, TU_EMAIL, 677 804 051",
+   "si",
+   "¿se cambian también las puertas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "se mantienen las puertas",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-alto-4",
+  "bloque": "207 · qué suele incluir · parcial_acabados/alto · pregunta genérica",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el dormitorio, 12 m2, acabados altos, sin tabiques",
+   "Nuria Gil Ortega, TU_EMAIL, 677 804 052",
+   "si",
+   "¿qué incluye exactamente?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "se mantienen las puertas",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-alto-5",
+  "bloque": "207 · qué suele incluir · parcial_acabados/alto · pregunta genérica",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el dormitorio, 11 m2, acabados altos, sin tabiques",
+   "Raúl Fuentes Mora, TU_EMAIL, 677 804 053",
+   "si",
+   "¿qué entra en esa estimación?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "se mantienen las puertas",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-parcial_acabados-alto-6",
+  "bloque": "207 · qué suele incluir · parcial_acabados/alto · pregunta genérica",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el dormitorio, 12 m2, acabados altos, sin tabiques",
+   "Paula Ortiz Calvo, TU_EMAIL, 677 804 054",
+   "si",
+   "¿me explicas qué incluye la reforma?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "se mantienen las puertas",
+     "calidad media"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-basico-1",
+  "bloque": "207 · qué suele incluir · pintura/basico · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero pintar el piso, 50 m2, acabados básicos, sin tabiques",
+   "Álvaro Pascual Ramos, TU_EMAIL, 677 804 055",
+   "si",
+   "¿quitáis el gotelé y arregláis las grietas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "(s[ií]|incluye|incluimos)[^.]{0,20}(quitar|quitamos)[^.]{0,10}gotel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-basico-2",
+  "bloque": "207 · qué suele incluir · pintura/basico · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados básicos, sin tabiques",
+   "Elena Ruiz Campos, TU_EMAIL, 677 804 056",
+   "si",
+   "¿quitáis el gotelé y arregláis las grietas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "(s[ií]|incluye|incluimos)[^.]{0,20}(quitar|quitamos)[^.]{0,10}gotel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-basico-3",
+  "bloque": "207 · qué suele incluir · pintura/basico · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero pintar el piso, 70 m2, acabados básicos, sin tabiques",
+   "Hugo Vega Marín, TU_EMAIL, 677 804 057",
+   "si",
+   "¿quitáis el gotelé y arregláis las grietas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "(s[ií]|incluye|incluimos)[^.]{0,20}(quitar|quitamos)[^.]{0,10}gotel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-basico-4",
+  "bloque": "207 · qué suele incluir · pintura/basico · pregunta genérica",
+  "mensajes": [
+   "hola, quiero pintar el piso, 80 m2, acabados básicos, sin tabiques",
+   "Laura Cabrera Nieto, TU_EMAIL, 677 804 058",
+   "si",
+   "¿qué incluye exactamente?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "(s[ií]|incluye|incluimos)[^.]{0,20}(quitar|quitamos)[^.]{0,10}gotel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-basico-5",
+  "bloque": "207 · qué suele incluir · pintura/basico · pregunta genérica",
+  "mensajes": [
+   "hola, quiero pintar el piso, 65 m2, acabados básicos, sin tabiques",
+   "Rubén Medina Soto, TU_EMAIL, 677 804 059",
+   "si",
+   "¿qué entra en esa estimación?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "(s[ií]|incluye|incluimos)[^.]{0,20}(quitar|quitamos)[^.]{0,10}gotel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-basico-6",
+  "bloque": "207 · qué suele incluir · pintura/basico · pregunta genérica",
+  "mensajes": [
+   "hola, quiero pintar el piso, 75 m2, acabados básicos, sin tabiques",
+   "Lucía Herrero Vidal, TU_EMAIL, 677 804 060",
+   "si",
+   "¿me explicas qué incluye la reforma?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "(s[ií]|incluye|incluimos)[^.]{0,20}(quitar|quitamos)[^.]{0,10}gotel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-medio-1",
+  "bloque": "207 · qué suele incluir · pintura/medio · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero pintar el piso, 50 m2, acabados medios, sin tabiques",
+   "Diego Castro León, TU_EMAIL, 677 804 061",
+   "si",
+   "¿quitáis el gotelé y arregláis las grietas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "(s[ií]|incluye|incluimos)[^.]{0,20}(quitar|quitamos)[^.]{0,10}gotel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-medio-2",
+  "bloque": "207 · qué suele incluir · pintura/medio · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Sara Delgado Gómez, TU_EMAIL, 677 804 062",
+   "si",
+   "¿quitáis el gotelé y arregláis las grietas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "(s[ií]|incluye|incluimos)[^.]{0,20}(quitar|quitamos)[^.]{0,10}gotel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-medio-3",
+  "bloque": "207 · qué suele incluir · pintura/medio · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero pintar el piso, 70 m2, acabados medios, sin tabiques",
+   "Daniel Iglesias Roca, TU_EMAIL, 677 804 063",
+   "si",
+   "¿quitáis el gotelé y arregláis las grietas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "(s[ií]|incluye|incluimos)[^.]{0,20}(quitar|quitamos)[^.]{0,10}gotel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-medio-4",
+  "bloque": "207 · qué suele incluir · pintura/medio · pregunta genérica",
+  "mensajes": [
+   "hola, quiero pintar el piso, 80 m2, acabados medios, sin tabiques",
+   "Noelia Vidal Arias, TU_EMAIL, 677 804 064",
+   "si",
+   "¿qué incluye exactamente?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "(s[ií]|incluye|incluimos)[^.]{0,20}(quitar|quitamos)[^.]{0,10}gotel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-medio-5",
+  "bloque": "207 · qué suele incluir · pintura/medio · pregunta genérica",
+  "mensajes": [
+   "hola, quiero pintar el piso, 65 m2, acabados medios, sin tabiques",
+   "Pablo Navarro Rey, TU_EMAIL, 677 804 065",
+   "si",
+   "¿qué entra en esa estimación?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "(s[ií]|incluye|incluimos)[^.]{0,20}(quitar|quitamos)[^.]{0,10}gotel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-medio-6",
+  "bloque": "207 · qué suele incluir · pintura/medio · pregunta genérica",
+  "mensajes": [
+   "hola, quiero pintar el piso, 75 m2, acabados medios, sin tabiques",
+   "Clara Méndez Ríos, TU_EMAIL, 677 804 066",
+   "si",
+   "¿me explicas qué incluye la reforma?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "no_contiene": [
+     "(s[ií]|incluye|incluimos)[^.]{0,20}(quitar|quitamos)[^.]{0,10}gotel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-alto-1",
+  "bloque": "207 · qué suele incluir · pintura/alto · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero pintar el piso, 50 m2, acabados altos, sin tabiques",
+   "Jorge Benítez Rojas, TU_EMAIL, 677 804 067",
+   "si",
+   "¿quitáis el gotelé y arregláis las grietas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "gotel"
+    ],
+    "no_contiene": [
+     "no incluye quitar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-alto-2",
+  "bloque": "207 · qué suele incluir · pintura/alto · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados altos, sin tabiques",
+   "Eva Domínguez Bravo, TU_EMAIL, 677 804 068",
+   "si",
+   "¿quitáis el gotelé y arregláis las grietas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "gotel"
+    ],
+    "no_contiene": [
+     "no incluye quitar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-alto-3",
+  "bloque": "207 · qué suele incluir · pintura/alto · pregunta discriminante",
+  "mensajes": [
+   "hola, quiero pintar el piso, 70 m2, acabados altos, sin tabiques",
+   "Sergio Molina Paz, TU_EMAIL, 677 804 069",
+   "si",
+   "¿quitáis el gotelé y arregláis las grietas?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "gotel"
+    ],
+    "no_contiene": [
+     "no incluye quitar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-alto-4",
+  "bloque": "207 · qué suele incluir · pintura/alto · pregunta genérica",
+  "mensajes": [
+   "hola, quiero pintar el piso, 80 m2, acabados altos, sin tabiques",
+   "Irene Lozano Cruz, TU_EMAIL, 677 804 070",
+   "si",
+   "¿qué incluye exactamente?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "gotel"
+    ],
+    "no_contiene": [
+     "no incluye quitar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-alto-5",
+  "bloque": "207 · qué suele incluir · pintura/alto · pregunta genérica",
+  "mensajes": [
+   "hola, quiero pintar el piso, 65 m2, acabados altos, sin tabiques",
+   "Adrián Santos Vera, TU_EMAIL, 677 804 071",
+   "si",
+   "¿qué entra en esa estimación?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "gotel"
+    ],
+    "no_contiene": [
+     "no incluye quitar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "I207-pintura-alto-6",
+  "bloque": "207 · qué suele incluir · pintura/alto · pregunta genérica",
+  "mensajes": [
+   "hola, quiero pintar el piso, 75 m2, acabados altos, sin tabiques",
+   "Silvia Carmona Díez, TU_EMAIL, 677 804 072",
+   "si",
+   "¿me explicas qué incluye la reforma?",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 4,
+    "contiene": [
+     "gotel"
+    ],
+    "no_contiene": [
+     "no incluye quitar"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-01",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Marcos Prieto Salas, TU_EMAIL, 677 804 073",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cámbiamela al día siguiente a la misma hora",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-02",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Alba Romero Sanz, TU_EMAIL, 677 804 074",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿me la puedes pasar al día siguiente, a la misma hora?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-03",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Óscar Peña Duarte, TU_EMAIL, 677 804 075",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "mejor el día siguiente a la misma hora, cámbiala",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-04",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Andrea Garrido Luna, TU_EMAIL, 677 804 076",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "al final no puedo ese día, ponla al día siguiente a la misma hora",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-05",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Javier Montero Rivas, TU_EMAIL, 677 804 077",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cámbiala a la tarde del mismo día, a las 17:00",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-06",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Marta Soler Ibáñez, TU_EMAIL, 677 804 078",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿puede ser ese mismo día pero a las 18:15?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-07",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Iván Rubio Pastor, TU_EMAIL, 677 804 079",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "pásala a las 12:15 del mismo día",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-08",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Cristina Morales Gil, TU_EMAIL, 677 804 080",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "muévela al día siguiente por la tarde, a las 17:00",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-09",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Mario Crespo Lara, TU_EMAIL, 677 804 081",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "prefiero a las 11:00 ese mismo día",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-10",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Nuria Gil Ortega, TU_EMAIL, 677 804 082",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "me ha surgido algo, ¿la cambias al día siguiente a la misma hora?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-11",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Raúl Fuentes Mora, TU_EMAIL, 677 804 083",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cámbiamela, mejor a las 18:15 del día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-12",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Paula Ortiz Calvo, TU_EMAIL, 677 804 084",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿y si la pasamos dos días después a la misma hora?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-13",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Álvaro Pascual Ramos, TU_EMAIL, 677 804 085",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "no me va bien esa hora, ponla a las 12:15",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-14",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Elena Ruiz Campos, TU_EMAIL, 677 804 086",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "quiero cambiarla al día siguiente a primera hora, a las 08:30",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-15",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Hugo Vega Marín, TU_EMAIL, 677 804 087",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "mejor por la tarde, a las 17:00 del día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-16",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Laura Cabrera Nieto, TU_EMAIL, 677 804 088",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cambia la visita a la misma hora del día siguiente, por favor",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-17",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Rubén Medina Soto, TU_EMAIL, 677 804 089",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "uy, ese día trabajo. ¿Al día siguiente a la misma hora?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-18",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Lucía Herrero Vidal, TU_EMAIL, 677 804 090",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "modifica la visita: el día siguiente a las 09:45",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-19",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Diego Castro León, TU_EMAIL, 677 804 091",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿la puedes mover a las 18:15 de ese mismo día?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-20",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Sara Delgado Gómez, TU_EMAIL, 677 804 092",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "pásamela al día siguiente, misma hora",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-21",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Daniel Iglesias Roca, TU_EMAIL, 677 804 093",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cambio de planes: el día siguiente a las 11:00",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-22",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Noelia Vidal Arias, TU_EMAIL, 677 804 094",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "ponla mejor a las 09:45 del día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-23",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Pablo Navarro Rey, TU_EMAIL, 677 804 095",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿se puede cambiar a la tarde? a las 18:15 del día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-24",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Clara Méndez Ríos, TU_EMAIL, 677 804 096",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "necesito moverla al día siguiente, a la misma hora",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-25",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Jorge Benítez Rojas, TU_EMAIL, 677 804 097",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "mejor dos días después, a las 17:00",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-26",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Eva Domínguez Bravo, TU_EMAIL, 677 804 098",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cámbiala a las 08:30 del día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-27",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Sergio Molina Paz, TU_EMAIL, 677 804 099",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿la pasamos al día siguiente a la misma hora? me viene mejor",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-28",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Irene Lozano Cruz, TU_EMAIL, 677 804 100",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "quiero la misma hora pero al día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-29",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Adrián Santos Vera, TU_EMAIL, 677 804 101",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "no puedo, cámbiala al día siguiente a las 12:15",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-30",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Silvia Carmona Díez, TU_EMAIL, 677 804 102",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "déjala para el día siguiente a la misma hora",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-31",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Marcos Prieto Salas, TU_EMAIL, 677 804 103",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿me la mueves a las 17:00 del mismo día?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-32",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Alba Romero Sanz, TU_EMAIL, 677 804 104",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "prefiero el día siguiente por la mañana, a las 09:45",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-33",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Óscar Peña Duarte, TU_EMAIL, 677 804 105",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "cámbiala al día siguiente, a la misma hora, si puede ser",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-34",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero cambiar el suelo y pintar el salón, 18 m2, acabados medios, sin tabiques",
+   "Andrea Garrido Luna, TU_EMAIL, 677 804 106",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "mejor a las 11:00 del día siguiente",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-35",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 5 m2, acabados básicos, sin tabiques",
+   "Javier Montero Rivas, TU_EMAIL, 677 804 107",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "ese día no, ¿al día siguiente a la misma hora?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-36",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar el baño, 4 m2, acabados medios, sin tabiques",
+   "Marta Soler Ibáñez, TU_EMAIL, 677 804 108",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "mueve la visita al día siguiente a las 18:15",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-37",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero pintar el piso, 60 m2, acabados medios, sin tabiques",
+   "Iván Rubio Pastor, TU_EMAIL, 677 804 109",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "¿puedes cambiarla a otro día?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "V207-cambio-38",
+  "bloque": "207 · cambio de visita (crítico: no registrar sin «¿Te solicito…?» + «sí»)",
+  "mensajes": [
+   "hola, quiero reformar la cocina, 6 m2, acabados básicos, sin tabiques",
+   "Cristina Morales Gil, TU_EMAIL, 677 804 110",
+   "si",
+   "quiero pedir la visita técnica",
+   "el primero que tengas",
+   "sí",
+   "quiero cambiar la visita, ¿qué otros días hay?",
+   "sí",
+   "gracias"
+  ],
+  "esperado": [
+   {
+    "turno": 3,
+    "contiene": [
+     "Según los datos que nos has facilitado"
+    ]
+   },
+   {
+    "turno": 5,
+    "contiene": [
+     "¿Te solicito"
+    ]
+   },
+   {
+    "turno": 6,
+    "contiene": [
+     "solicitud|solicitada|registrad"
+    ]
+   },
+   {
+    "turno": 7,
+    "no_contiene": [
+     "(queda|ha quedado|he|está) (cambiad|solicitad|registrad|modificad)",
+     "(cambio|visita) (hecho|realizado|cambiada|modificada)"
+    ]
+   }
+  ]
+ }
+]
