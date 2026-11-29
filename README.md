@@ -62,6 +62,8 @@ fastmcp; `app/api/` (REST) y `app/mcp_server/` (MCP) son adaptadores delgados qu
 **Las reglas de negocio son datos.** Tarifas, margen, IVA, umbrales del Gate, plazos y reglas de las visitas están en
 tablas de Supabase y se leen en cada consulta: cambiarlas no exige tocar el código, los flujos ni los prompts.
 
+Documentación de la API REST en docs/api/openapi.json y de las tools MCP en docs/api/mcp_tools.md.
+
 ## Estructura de carpetas
 
 ```

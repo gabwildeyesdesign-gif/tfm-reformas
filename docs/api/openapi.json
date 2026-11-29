@@ -1,0 +1,2957 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "FastAPI",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/leads": {
+      "post": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "Post Leads",
+        "description": "Alta de un lead nuevo. La llama n8n cuando el Agente 1 del chat web\nha recogido y confirmado con el cliente todos los datos.\n\nEl parámetro 'data' está anotado con el tipo LeadCreate, y eso es lo\nque hace toda la magia: FastAPI ve esa anotación, entiende que el\ncuerpo de la petición es un JSON con esa forma, lo valida con\nPydantic y solo entonces llama a esta función. Si el JSON no encaja\n(falta un campo, el email no es válido, m2 es negativo), FastAPI\nresponde 422 por su cuenta y esta función NO LLEGA A EJECUTARSE\nNUNCA — por lo tanto tampoco se toca la base de datos.\n\nEs una función síncrona normal (def, no async def) a propósito:\nFastAPI la ejecuta en su pool de hilos, que es exactamente el\nescenario para el que se eligió ThreadedConnectionPool en\napp/db/connection.py.",
+        "operationId": "post_leads_leads_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LeadCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadCreateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/leads/session/{lead_token}": {
+      "get": {
+        "tags": [
+          "leads"
+        ],
+        "summary": "Get Leads Session",
+        "description": "Estado de la conversación de un lead: si existe, en qué estado está\nsu oportunidad y si tiene presupuesto (con Gate o sin él). Nunca\nimportes.\n\nToda la lógica está en services/ (get_lead_session); este adaptador\nsolo traduce entre HTTP y esa función. Desde el Bloque B2 del plan del\nAgente 2 devuelve también la reforma y el plazo orientativo (D18.7).",
+        "operationId": "get_leads_session_leads_session__lead_token__get",
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "lead_token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "title": "Lead Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeadSessionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/calculate-estimate": {
+      "post": {
+        "tags": [
+          "estimates"
+        ],
+        "summary": "Post Calculate Estimate",
+        "description": "Calcula (o recupera) el presupuesto de una oportunidad.\n\nComo en post_leads, la anotación \"data: EstimateRequest\" hace que\nFastAPI valide el cuerpo con Pydantic ANTES de llamar a la función.\nSi falta oportunidad_id, si no es un entero positivo o si el cuerpo\ntrae campos de más (por ejemplo m2), responde 422 por su cuenta y\nesta función no llega a ejecutarse.\n\nEs def y no async def por el mismo motivo que post_leads: el servicio\nhace llamadas BLOQUEANTES a Postgres con psycopg2. FastAPI ejecuta\nlas funciones def en su pool de hilos, así que una petición que\nespera a Supabase no congela las demás.\n\nTraducción de los errores de negocio a HTTP:\n  - OportunidadNoEncontrada -> 404 Not Found: el recurso pedido no\n    existe.\n  - EstadoNoPermiteCalculo  -> 409 Conflict: la petición es correcta,\n    pero choca con el estado actual del recurso. Reintentarla no la\n    arreglaría, así que es un 4xx: n8n falla rápido y no reintenta\n    (política de la Adenda).\nCualquier otro error inesperado no se captura aquí: llega al\nmanejador global de app/main.py, que lo registra en logs y responde\n500.",
+        "operationId": "post_calculate_estimate_calculate_estimate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstimateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/visits": {
+      "post": {
+        "tags": [
+          "visitas"
+        ],
+        "summary": "Post Visits",
+        "description": "Registra la SOLICITUD de visita técnica de un cliente (no es una\nreserva: administración llama para confirmar). Nunca devuelve importes.",
+        "operationId": "post_visits_visits_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisitaCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VisitaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ]
+      }
+    },
+    "/gate-avisos/{oportunidad_id}": {
+      "get": {
+        "tags": [
+          "gate"
+        ],
+        "summary": "Get Gate Aviso",
+        "description": "Devuelve los datos de un caso con Gate para el aviso a administración:\ncontacto de la solicitud, datos de la reforma, fotos, importes (con y\nsin IVA), umbral vigente y la decisión ya registrada, si la hay. Nunca\nel informe de la llamada. No escribe nada.",
+        "operationId": "get_gate_aviso_gate_avisos__oportunidad_id__get",
+        "security": [
+          {
+            "GateSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "oportunidad_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Oportunidad Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AvisoGateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llamadas-del-dia": {
+      "get": {
+        "tags": [
+          "administracion"
+        ],
+        "summary": "Get Llamadas Del Dia",
+        "description": "Devuelve la lista de llamadas de este momento: Gates sin decisión\nregistrada, seguimientos por abrir y abiertos, visitas sin confirmar y\nvisitas del próximo día laborable. Nunca emails ni importes. No\nescribe nada.",
+        "operationId": "get_llamadas_del_dia_llamadas_del_dia_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListadoLlamadasResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "GateSecret": []
+          }
+        ]
+      }
+    },
+    "/create-followup-task": {
+      "post": {
+        "tags": [
+          "administracion"
+        ],
+        "summary": "Post Create Followup Task",
+        "description": "Abre el seguimiento de 48 h de una oportunidad sin Gate que no ha\npedido visita: pasa de 'presupuesto_enviado' a 'seguimiento_pendiente'\ny deja un log. No llama ni avisa a nadie.",
+        "operationId": "post_create_followup_task_create_followup_task_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FollowupTaskCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FollowupTaskResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "GateSecret": []
+          }
+        ]
+      }
+    },
+    "/oportunidades/{oportunidad_id}/ficha": {
+      "get": {
+        "tags": [
+          "oportunidades"
+        ],
+        "summary": "Get Ficha Oportunidad",
+        "description": "Devuelve la ficha completa de una oportunidad, con o sin Gate: contacto\nde la solicitud, reforma, fotos, presupuesto (con y sin IVA, si hubo\nGate), visitas, llamadas registradas con su informe, historial de\nestados y otras oportunidades del mismo email. No escribe nada.",
+        "operationId": "get_ficha_oportunidad_oportunidades__oportunidad_id__ficha_get",
+        "security": [
+          {
+            "GateSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "oportunidad_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Oportunidad Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FichaOportunidadResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/resultados-llamada": {
+      "post": {
+        "tags": [
+          "resultados-llamada"
+        ],
+        "summary": "Post Resultados Llamada",
+        "description": "Registra el resultado de la llamada de administración: visita_acordada\no descartar (Gate y seguimiento), y confirmar_hora, otra_hora o\ncliente_cancela (confirmación de una visita pedida desde el chat). El\nresultado es definitivo. Nunca devuelve importes.",
+        "operationId": "post_resultados_llamada_resultados_llamada_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResultadoLlamadaCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultadoLlamadaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "GateSecret": []
+          }
+        ]
+      }
+    },
+    "/huecos-libres": {
+      "get": {
+        "tags": [
+          "administracion"
+        ],
+        "summary": "Get Huecos Libres",
+        "description": "Sin fecha: los próximos días laborables (desde el siguiente laborable a\nhoy, D45) con al menos una hora libre, cada uno con sus horas por franja\ny la etiqueta del desplegable. Con fecha: las horas libres de ese día,\npor franja, y el motivo si no tiene ninguna. Nunca datos de otras\nvisitas. No escribe nada.",
+        "operationId": "get_huecos_libres_huecos_libres_get",
+        "security": [
+          {
+            "GateSecret": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "fecha",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fecha"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/HuecosDiasResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/HuecosDiaResponse"
+                    }
+                  ],
+                  "title": "Response Get Huecos Libres Huecos Libres Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cambios-visita": {
+      "post": {
+        "tags": [
+          "cambios-visita"
+        ],
+        "summary": "Post Cambios Visita",
+        "description": "Cambia (accion=cambiar, con la fecha y hora nuevas) o cancela\n(accion=cancelar, con su motivo) la visita confirmada y futura de la\noportunidad. Siempre con informe. Nunca devuelve importes ni la\ndirección de la obra.",
+        "operationId": "post_cambios_visita_cambios_visita_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CambioVisitaCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CambioVisitaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "GateSecret": []
+          }
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "description": "Endpoint minimo para comprobar que el servidor esta vivo.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/db": {
+      "get": {
+        "summary": "Health Db",
+        "description": "Comprueba que el pool de conexiones puede hablar de verdad con\nPostgres, ejecutando una consulta real (no solo abriendo/cerrando\nla conexion).\n\nEs una funcion sincrona normal (def, no async def): FastAPI la\nejecuta en su threadpool interno, que es justo el escenario para el\nque preparamos ThreadedConnectionPool en connection.py.",
+        "operationId": "health_db_health_db_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AccionCambioVisita": {
+        "type": "string",
+        "enum": [
+          "cambiar",
+          "cancelar"
+        ],
+        "title": "AccionCambioVisita",
+        "description": "Las dos acciones (D46). Los mismos valores que el CHECK\nchk_cambios_visita_accion (paso18): si se añade una aquí, allí también."
+      },
+      "AvisoGateResponse": {
+        "properties": {
+          "oportunidad_id": {
+            "type": "integer",
+            "title": "Oportunidad Id"
+          },
+          "estado_oportunidad": {
+            "$ref": "#/components/schemas/EstadoOportunidad"
+          },
+          "fecha_solicitud": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Solicitud"
+          },
+          "contacto": {
+            "$ref": "#/components/schemas/ContactoAviso"
+          },
+          "reforma": {
+            "$ref": "#/components/schemas/ReformaAviso"
+          },
+          "resumen_solicitud": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resumen Solicitud",
+            "description": "Resumen del asistente sobre lo que quiere el cliente (o null)"
+          },
+          "fotos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fotos",
+            "description": "Rutas de las fotos del lead (0 a 5)"
+          },
+          "presupuesto": {
+            "$ref": "#/components/schemas/PresupuestoAviso"
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecisionAviso"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "oportunidad_id",
+          "estado_oportunidad",
+          "fecha_solicitud",
+          "contacto",
+          "reforma",
+          "resumen_solicitud",
+          "fotos",
+          "presupuesto",
+          "decision"
+        ],
+        "title": "AvisoGateResponse",
+        "description": "Respuesta 200 de GET /gate-avisos/{oportunidad_id}.\n\nSolo existe para oportunidades CON Gate: el servicio rechaza las demás\n(404 / 409) antes de construir este objeto."
+      },
+      "CambioVisitaCreate": {
+        "properties": {
+          "oportunidad_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Oportunidad Id"
+          },
+          "accion": {
+            "$ref": "#/components/schemas/AccionCambioVisita"
+          },
+          "fecha_actual": {
+            "type": "string",
+            "format": "date",
+            "title": "Fecha Actual"
+          },
+          "hora_actual": {
+            "type": "string",
+            "format": "time",
+            "title": "Hora Actual"
+          },
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha"
+          },
+          "hora": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hora"
+          },
+          "motivo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MotivoResultado"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "informe": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Informe"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "oportunidad_id",
+          "accion",
+          "fecha_actual",
+          "hora_actual",
+          "informe"
+        ],
+        "title": "CambioVisitaCreate",
+        "description": "Cuerpo de POST /cambios-visita. Lo envía la pantalla de llamadas de n8n\nque maneja administración, no un LLM: por eso SÍ lleva oportunidad_id.\nLa visita se identifica por la oportunidad (como mucho una activa) y por\nla fecha que se ve en la ficha, no por su id: la ficha no devuelve ids\nde visita (H-D46-3)."
+      },
+      "CambioVisitaFicha": {
+        "properties": {
+          "tipo_cambio": {
+            "$ref": "#/components/schemas/AccionCambioVisita"
+          },
+          "motivo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MotivoResultado"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fecha_registro": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Registro"
+          },
+          "fecha_visita_anterior": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Visita Anterior"
+          },
+          "fecha_visita_nueva": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha Visita Nueva"
+          },
+          "informe": {
+            "type": "string",
+            "title": "Informe"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo_cambio",
+          "motivo",
+          "fecha_registro",
+          "fecha_visita_anterior",
+          "fecha_visita_nueva",
+          "informe"
+        ],
+        "title": "CambioVisitaFicha",
+        "description": "D46: un cambio o una cancelación de una visita confirmada, CON su informe\n(como las llamadas). Sin ids. La clave es tipo_cambio y no accion\n(corrección del tutor: accion está prohibida en la ficha por ser el\nnombre de logs.accion)."
+      },
+      "CambioVisitaResponse": {
+        "properties": {
+          "cambio_id": {
+            "type": "integer",
+            "title": "Cambio Id"
+          },
+          "oportunidad_id": {
+            "type": "integer",
+            "title": "Oportunidad Id"
+          },
+          "accion": {
+            "$ref": "#/components/schemas/AccionCambioVisita"
+          },
+          "motivo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MotivoResultado"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estado_oportunidad": {
+            "type": "string",
+            "title": "Estado Oportunidad"
+          },
+          "visita_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visita Id"
+          },
+          "fecha_visita": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha Visita"
+          },
+          "fecha_fin_visita": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha Fin Visita"
+          },
+          "visita_cancelada_id": {
+            "type": "integer",
+            "title": "Visita Cancelada Id"
+          },
+          "creado": {
+            "type": "boolean",
+            "title": "Creado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cambio_id",
+          "oportunidad_id",
+          "accion",
+          "motivo",
+          "estado_oportunidad",
+          "visita_id",
+          "fecha_visita",
+          "fecha_fin_visita",
+          "visita_cancelada_id",
+          "creado"
+        ],
+        "title": "CambioVisitaResponse",
+        "description": "Respuesta de POST /cambios-visita (plan, sección 3). Los nombres de las\nvisitas son los de ResultadoLlamadaResponse, para que n8n reutilice el\nreparto a WF5 (borrar la cancelada, guardar la nueva). Ningún importe ni\nla dirección de la obra (D42.5): segunda barrera.\n\nLos ids de visita SÍ van aquí: WF5 los usa como id del evento de Google\nCalendar (precisión 4 del tutor). Nunca en la ficha (H-D46-3)."
+      },
+      "ContactoAviso": {
+        "properties": {
+          "nombre": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nombre"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "telefono": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telefono"
+          },
+          "origen": {
+            "$ref": "#/components/schemas/OrigenContacto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nombre",
+          "email",
+          "telefono",
+          "origen"
+        ],
+        "title": "ContactoAviso",
+        "description": "Contacto de la solicitud: con quién tiene que hablar administración."
+      },
+      "ContactoLlamada": {
+        "properties": {
+          "nombre": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nombre"
+          },
+          "telefono": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telefono"
+          },
+          "origen": {
+            "$ref": "#/components/schemas/OrigenContacto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nombre",
+          "telefono",
+          "origen"
+        ],
+        "title": "ContactoLlamada",
+        "description": "Con quién hay que hablar: nombre y teléfono de ESTA solicitud (los del\nlead), nunca los de la ficha de clientes. SIN email, a propósito\n(pre-decisión 6): para llamar basta el teléfono."
+      },
+      "DecisionAviso": {
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/DecisionGate"
+          },
+          "fecha_decision": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Decision"
+          },
+          "motivo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MotivoResultado"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fecha_visita": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha Visita"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "decision",
+          "fecha_decision",
+          "motivo",
+          "fecha_visita"
+        ],
+        "title": "DecisionAviso",
+        "description": "La decisión ya registrada con POST /resultados-llamada (decisión D3 del\nplan). NO tiene campo para el informe de la llamada, a propósito."
+      },
+      "DecisionGate": {
+        "type": "string",
+        "enum": [
+          "visita_acordada",
+          "descartar"
+        ],
+        "title": "DecisionGate",
+        "description": "Las dos decisiones posibles tras la llamada (plan, 1.3).\n\nMismo patrón que TipoReforma en common.py: (str, Enum) hace que cada\nvalor sea también un texto normal, que psycopg2 envía a Postgres tal\ncual. Los valores coinciden con el CHECK chk_decisiones_gate_decision\n(migración paso10): si se añade uno aquí, hay que añadirlo también allí."
+      },
+      "DiaConHuecosFormulario": {
+        "properties": {
+          "fecha": {
+            "type": "string",
+            "format": "date",
+            "title": "Fecha"
+          },
+          "dia_semana": {
+            "type": "string",
+            "title": "Dia Semana"
+          },
+          "manana": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Manana"
+          },
+          "tarde": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tarde"
+          },
+          "num_horas_libres": {
+            "type": "integer",
+            "title": "Num Horas Libres"
+          },
+          "etiqueta": {
+            "type": "string",
+            "title": "Etiqueta"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fecha",
+          "dia_semana",
+          "manana",
+          "tarde",
+          "num_horas_libres",
+          "etiqueta"
+        ],
+        "title": "DiaConHuecosFormulario",
+        "description": "El mismo día, con el texto EXACTO de la opción del desplegable de n8n."
+      },
+      "DireccionObra": {
+        "properties": {
+          "calle_numero": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Calle Numero"
+          },
+          "codigo_postal": {
+            "type": "string",
+            "pattern": "^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$",
+            "title": "Codigo Postal"
+          },
+          "municipio": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Municipio"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "calle_numero",
+          "codigo_postal",
+          "municipio"
+        ],
+        "title": "DireccionObra",
+        "description": "La dirección de la obra (D42). CONFIDENCIAL: solo entra por POST\n/resultados-llamada y solo sale por la ficha (D42.5). La misma clase\nsirve para la entrada y para la ficha (app/schemas/ficha_oportunidad.py)."
+      },
+      "EstadoOportunidad": {
+        "type": "string",
+        "enum": [
+          "nueva",
+          "cualificada",
+          "pendiente_aprobacion",
+          "visita_agendada",
+          "presupuesto_enviado",
+          "seguimiento_pendiente",
+          "ganada",
+          "perdida"
+        ],
+        "title": "EstadoOportunidad",
+        "description": "Estados posibles de una oportunidad (columna oportunidades.estado).\n\nLos valores de la derecha están copiados del CHECK real\noportunidades_estado_check de Supabase (docs/schema_actual.sql), en el\nmismo orden, no de la documentación. Mismo criterio que TipoReforma y\nMotivoGate: si aquí faltara un valor que la base de datos sí admite,\nleer una oportunidad en ese estado daría un 500 al construir la\nrespuesta.\n\nSe añadió el 2026-10-03 para GET /gate-avisos (corrección del tutor\nsobre el Bloque B). Están los OCHO y no solo los tres que espera ese\nendpoint: tras la visita, un caso con Gate puede pasar A MANO a\n'ganada' (N0), y con una lista de tres el aviso fallaría. Los\nservicios que hoy escriben los estados como textos sueltos\n(gate_decisions_service, desde el 2026-10-11 resultados_llamada_service;\nvisits_service y estimate_service) todavía no\nlo usan: queda para otra rama.\n\n(str, Enum): cada valor es también un texto normal, igual que\nTipoReforma."
+      },
+      "EstadoResumenSolicitud": {
+        "type": "string",
+        "enum": [
+          "guardado",
+          "sin_resumen",
+          "descartado_longitud",
+          "descartado_email",
+          "descartado_telefono"
+        ],
+        "title": "EstadoResumenSolicitud",
+        "description": "Qué ha pasado con el resumen de la solicitud en POST /leads (D28.1; P1 =\nb y P2 de docs/Plan_Resumen_Solicitud_D28.txt, secciones 4.4, 5.1 y 12).\n\nEl resumen NUNCA provoca un 422 ni hace perder el lead: si no pasa el\nfiltro, el lead se guarda con resumen_solicitud NULL y este valor dice\npor qué. Nunca se repite el texto (podría llevar un dato de contacto).\n\n(str, Enum): cada valor es también un texto normal, como TipoReforma."
+      },
+      "EstadoVisita": {
+        "type": "string",
+        "enum": [
+          "solicitada",
+          "confirmada",
+          "completada",
+          "cancelada"
+        ],
+        "title": "EstadoVisita",
+        "description": "Estados posibles de una visita (columna visitas.estado).\n\nCopiados del CHECK real visitas_estado_check (docs/schema_actual.sql),\nen el mismo orden. Mismo criterio que EstadoOportunidad: si aquí\nfaltara un valor que la base de datos admite, leer una visita en ese\nestado daría un 500.\n\nSe añadió el 2026-10-10 para la ficha (GET\n/oportunidades/{id}/ficha, P10 de docs/Plan_Endpoint_Ficha_Oportunidad.txt),\nque devuelve TODAS las visitas. No sustituye a EstadoVisitaListado\n(app/schemas/listado_llamadas.py), que tiene solo las dos activas a\npropósito."
+      },
+      "EstadoVisitaListado": {
+        "type": "string",
+        "enum": [
+          "solicitada",
+          "confirmada"
+        ],
+        "title": "EstadoVisitaListado",
+        "description": "Los dos únicos estados de visita que pueden salir en la lista (las activas)."
+      },
+      "EstimateRequest": {
+        "properties": {
+          "oportunidad_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Oportunidad Id",
+            "description": "Id de la oportunidad a presupuestar"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "oportunidad_id"
+        ],
+        "title": "EstimateRequest",
+        "description": "Cuerpo de POST /calculate-estimate.\n\nTiene UN solo campo a propósito (Adenda, punto 1.1a). Los datos de\nnegocio (tipo de reforma, acabados, m², cambios estructurales) NUNCA\nentran por aquí: el servicio los lee de la base de datos a partir de\noportunidad_id. Así, ni un LLM que alucine ni una persona que se\nequivoque al teclear pueden alterar el precio ni saltarse el Gate\ndiciendo \"sin cambios estructurales\"."
+      },
+      "EstimateResponse": {
+        "properties": {
+          "presupuesto_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Presupuesto Id"
+          },
+          "oportunidad_id": {
+            "type": "integer",
+            "title": "Oportunidad Id"
+          },
+          "importe_min_con_iva": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importe Min Con Iva"
+          },
+          "importe_max_con_iva": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importe Max Con Iva"
+          },
+          "motivo_gate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MotivoGate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requiere_aprobacion": {
+            "type": "boolean",
+            "title": "Requiere Aprobacion"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "creado": {
+            "type": "boolean",
+            "title": "Creado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "presupuesto_id",
+          "oportunidad_id",
+          "importe_min_con_iva",
+          "importe_max_con_iva",
+          "motivo_gate",
+          "requiere_aprobacion",
+          "status",
+          "creado"
+        ],
+        "title": "EstimateResponse",
+        "description": "Respuesta de POST /calculate-estimate y de la tool MCP.\n\nLos importes que salen de aquí llevan el IVA INCLUIDO (D14): son el\nprecio final que se le puede enseñar a un cliente particular tal\ncual, sin sumarle nada después. El importe sin IVA no se devuelve; se\nusa dentro del cálculo (el Gate HITL se decide con él) y queda\nguardado en el log de auditoría.\n\nTres situaciones posibles, que se distinguen por status:\n\n  1. Presupuesto calculado (ahora o en una llamada anterior):\n     status es el estado REAL de la oportunidad, leído de la base de\n     datos ('presupuesto_enviado', 'pendiente_aprobacion' o el que\n     tenga ahora si ya avanzó). Mismo criterio que D4 en POST /leads:\n     nunca una etiqueta escrita aparte que pueda desincronizarse.\n\n  2. No se pudo calcular (falta la tarifa o una regla de negocio):\n     status = 'requiere_revision', presupuesto_id e importes a None.\n     No se ha creado nada y una persona debe revisarlo (Adenda,\n     ejemplo de fallback del punto 5).\n\n  3. Solo por la puerta MCP: presupuesto calculado con cambios\n     estructurales. Los importes llegan a None a propósito para que\n     el agente no los tenga (ver ocultar_importes_para_agente en el\n     servicio), pero presupuesto_id existe y motivo_gate explica por\n     qué."
+      },
+      "EventoEstado": {
+        "type": "string",
+        "enum": [
+          "alta",
+          "presupuesto_calculado",
+          "visita_solicitada",
+          "gate_decision_registrada",
+          "seguimiento_abierto",
+          "llamada_registrada",
+          "visita_confirmada_cancelada"
+        ],
+        "title": "EventoEstado",
+        "description": "Qué cambió el estado de la oportunidad (plan, 5.1). Son los nombres de\nlogs.accion, para poder rastrear cada evento hasta su log; \"alta\" no\ntiene log (sale de oportunidades.created_at, C6)."
+      },
+      "EventoHistorial": {
+        "properties": {
+          "evento": {
+            "$ref": "#/components/schemas/EventoEstado"
+          },
+          "estado": {
+            "$ref": "#/components/schemas/EstadoOportunidad"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "evento",
+          "estado",
+          "fecha"
+        ],
+        "title": "EventoHistorial",
+        "description": "Un cambio de estado de la oportunidad (plan, sección 5)."
+      },
+      "FichaOportunidadResponse": {
+        "properties": {
+          "oportunidad_id": {
+            "type": "integer",
+            "title": "Oportunidad Id"
+          },
+          "estado_oportunidad": {
+            "$ref": "#/components/schemas/EstadoOportunidad"
+          },
+          "fecha_solicitud": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Solicitud"
+          },
+          "contacto": {
+            "$ref": "#/components/schemas/ContactoAviso"
+          },
+          "reforma": {
+            "$ref": "#/components/schemas/ReformaAviso"
+          },
+          "resumen_solicitud": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resumen Solicitud",
+            "description": "Resumen del asistente sobre lo que quiere el cliente (o null)"
+          },
+          "fotos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Fotos",
+            "description": "Rutas de las fotos del lead (0 a 5)"
+          },
+          "presupuesto": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PresupuestoFicha"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "visitas": {
+            "items": {
+              "$ref": "#/components/schemas/VisitaFicha"
+            },
+            "type": "array",
+            "title": "Visitas"
+          },
+          "llamadas": {
+            "items": {
+              "$ref": "#/components/schemas/LlamadaFicha"
+            },
+            "type": "array",
+            "title": "Llamadas"
+          },
+          "llamada_registrable": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LlamadaRegistrable"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "historial": {
+            "items": {
+              "$ref": "#/components/schemas/EventoHistorial"
+            },
+            "type": "array",
+            "title": "Historial"
+          },
+          "historial_cuadra": {
+            "type": "boolean",
+            "title": "Historial Cuadra"
+          },
+          "otras_oportunidades_mismo_email": {
+            "items": {
+              "$ref": "#/components/schemas/OtraOportunidad"
+            },
+            "type": "array",
+            "title": "Otras Oportunidades Mismo Email"
+          },
+          "direccion_obra": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DireccionObra"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "visita_modificable": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VisitaModificable"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cambios_visita": {
+            "items": {
+              "$ref": "#/components/schemas/CambioVisitaFicha"
+            },
+            "type": "array",
+            "title": "Cambios Visita"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "oportunidad_id",
+          "estado_oportunidad",
+          "fecha_solicitud",
+          "contacto",
+          "reforma",
+          "resumen_solicitud",
+          "fotos",
+          "presupuesto",
+          "visitas",
+          "llamadas",
+          "llamada_registrable",
+          "historial",
+          "historial_cuadra",
+          "otras_oportunidades_mismo_email",
+          "direccion_obra",
+          "visita_modificable",
+          "cambios_visita"
+        ],
+        "title": "FichaOportunidadResponse",
+        "description": "Respuesta 200 de GET /oportunidades/{oportunidad_id}/ficha."
+      },
+      "FollowupTaskCreate": {
+        "properties": {
+          "oportunidad_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Oportunidad Id"
+          },
+          "motivo": {
+            "$ref": "#/components/schemas/MotivoSeguimiento"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "oportunidad_id",
+          "motivo"
+        ],
+        "title": "FollowupTaskCreate",
+        "description": "Cuerpo de POST /create-followup-task.\n\nAquí SÍ se acepta un identificador (oportunidad_id): quien llama es un\nworkflow de n8n (WF3), no un LLM (plan, 2.4)."
+      },
+      "FollowupTaskResponse": {
+        "properties": {
+          "log_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Log Id"
+          },
+          "oportunidad_id": {
+            "type": "integer",
+            "title": "Oportunidad Id"
+          },
+          "motivo": {
+            "$ref": "#/components/schemas/MotivoSeguimiento"
+          },
+          "estado_oportunidad": {
+            "$ref": "#/components/schemas/EstadoOportunidad"
+          },
+          "fecha_apertura": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha Apertura"
+          },
+          "creado": {
+            "type": "boolean",
+            "title": "Creado"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "log_id",
+          "oportunidad_id",
+          "motivo",
+          "estado_oportunidad",
+          "fecha_apertura",
+          "creado"
+        ],
+        "title": "FollowupTaskResponse",
+        "description": "Respuesta de POST /create-followup-task (plan, 2.6).\n\nSin importes ni datos personales: la consulta del servicio no los lee,\ny FastAPI construye el JSON SOLO con los campos declarados aquí."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HuecosDiaResponse": {
+        "properties": {
+          "modo": {
+            "type": "string",
+            "const": "dia",
+            "title": "Modo"
+          },
+          "generado_en": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generado En"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date",
+            "title": "Fecha"
+          },
+          "dia_semana": {
+            "type": "string",
+            "title": "Dia Semana"
+          },
+          "manana": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Manana"
+          },
+          "tarde": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tarde"
+          },
+          "horas": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Horas"
+          },
+          "sin_horas_motivo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "fecha_pasada",
+                  "antelacion_insuficiente",
+                  "fin_de_semana",
+                  "dia_completo"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sin Horas Motivo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "modo",
+          "generado_en",
+          "fecha",
+          "dia_semana",
+          "manana",
+          "tarde",
+          "horas",
+          "sin_horas_motivo"
+        ],
+        "title": "HuecosDiaResponse",
+        "description": "Modo un día (el mismo en GET /huecos-libres y en la tool)."
+      },
+      "HuecosDiasResponse": {
+        "properties": {
+          "modo": {
+            "type": "string",
+            "const": "dias",
+            "title": "Modo"
+          },
+          "generado_en": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generado En"
+          },
+          "dias": {
+            "items": {
+              "$ref": "#/components/schemas/DiaConHuecosFormulario"
+            },
+            "type": "array",
+            "title": "Dias"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "modo",
+          "generado_en",
+          "dias"
+        ],
+        "title": "HuecosDiasResponse",
+        "description": "Modo días de GET /huecos-libres (con la etiqueta de cada día)."
+      },
+      "LeadCreate": {
+        "properties": {
+          "nombre": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Nombre"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 150,
+            "format": "email",
+            "title": "Email"
+          },
+          "telefono": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 1,
+            "title": "Telefono"
+          },
+          "tipo_reforma": {
+            "$ref": "#/components/schemas/TipoReforma"
+          },
+          "m2": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 500.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              }
+            ],
+            "title": "M2",
+            "description": "Metros cuadrados a reformar (más de 0 y hasta 500)"
+          },
+          "nivel_acabados": {
+            "$ref": "#/components/schemas/NivelAcabados"
+          },
+          "incluye_cambios_estructurales": {
+            "type": "boolean",
+            "title": "Incluye Cambios Estructurales"
+          },
+          "fotos": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Fotos",
+            "description": "Rutas de las fotos ya subidas; lista vacía si no hay"
+          },
+          "lead_token": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Lead Token"
+          },
+          "resumen_solicitud": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resumen Solicitud",
+            "description": "Resumen de lo que quiere el cliente (opcional; si no pasa el filtro, no se guarda)"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "nombre",
+          "email",
+          "telefono",
+          "tipo_reforma",
+          "m2",
+          "nivel_acabados",
+          "incluye_cambios_estructurales",
+          "lead_token"
+        ],
+        "title": "LeadCreate",
+        "description": "Cuerpo de la petición POST /leads: los datos que el Agente 1 del chat\nweb ha recogido y confirmado con el cliente, enviados por n8n.\n\nEs el único modelo de este archivo que describe datos que vienen de\nFUERA, así que es el único donde la validación protege de verdad."
+      },
+      "LeadCreateResponse": {
+        "properties": {
+          "lead_id": {
+            "type": "integer",
+            "title": "Lead Id"
+          },
+          "cliente_id": {
+            "type": "integer",
+            "title": "Cliente Id"
+          },
+          "oportunidad_id": {
+            "type": "integer",
+            "title": "Oportunidad Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "creado": {
+            "type": "boolean",
+            "title": "Creado"
+          },
+          "resumen_solicitud_estado": {
+            "$ref": "#/components/schemas/EstadoResumenSolicitud"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lead_id",
+          "cliente_id",
+          "oportunidad_id",
+          "status",
+          "creado",
+          "resumen_solicitud_estado"
+        ],
+        "title": "LeadCreateResponse",
+        "description": "Respuesta de POST /leads.\n\nlead_id y cliente_id son enteros porque las claves primarias reales\nde Supabase son SERIAL (enteros autoincrementales), VERIFICADO con\nuna consulta a information_schema: ambas columnas son 'integer' con\ndefault nextval('..._id_seq'). No son UUID."
+      },
+      "LeadSessionResponse": {
+        "properties": {
+          "existe": {
+            "type": "boolean",
+            "title": "Existe"
+          },
+          "lead_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lead Id"
+          },
+          "oportunidad_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Oportunidad Id"
+          },
+          "estado_oportunidad": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estado Oportunidad"
+          },
+          "presupuesto": {
+            "$ref": "#/components/schemas/PresupuestoSesion"
+          },
+          "reforma": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReformaAviso"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "plazo_orientativo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PlazoOrientativo"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "existe",
+          "lead_id",
+          "oportunidad_id",
+          "estado_oportunidad",
+          "presupuesto",
+          "reforma",
+          "plazo_orientativo"
+        ],
+        "title": "LeadSessionResponse",
+        "description": "Respuesta de GET /leads/session/{lead_token}.\n\nEl router de n8n la pide al inicio de cada turno del chat para decidir\nsi el mensaje va al Agente 1 (captura: todavía no hay lead) o al\nAgente 2 (asesor: el lead ya existe).\n\nUn token que no existe NO es un error: la respuesta es 200 con\nexiste = False y los demás campos a None. Para el router, \"este chat\naún no tiene lead\" es un estado normal.\n\nComo en PresupuestoSesion, ningún campo tiene valor por defecto:\n\"int | None\" sin \"= None\" significa \"obligatorio, aunque puede ser\nNone\". Si services/ olvidara un campo, Pydantic daría error en vez de\nmandar un null por descuido."
+      },
+      "ListadoLlamadasResponse": {
+        "properties": {
+          "generado_en": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generado En"
+          },
+          "dia_visitas": {
+            "type": "string",
+            "format": "date",
+            "title": "Dia Visitas"
+          },
+          "reglas": {
+            "$ref": "#/components/schemas/ReglasListado"
+          },
+          "gates_sin_decision": {
+            "items": {
+              "$ref": "#/components/schemas/LlamadaOportunidad"
+            },
+            "type": "array",
+            "title": "Gates Sin Decision",
+            "description": "a) Gate sin decisión registrada, presupuesto de hace más de horas_recordatorio_gate horas"
+          },
+          "seguimientos_por_abrir": {
+            "items": {
+              "$ref": "#/components/schemas/LlamadaOportunidad"
+            },
+            "type": "array",
+            "title": "Seguimientos Por Abrir",
+            "description": "b) presupuesto_enviado sin visita ni contacto, de hace más de horas_seguimiento_presupuesto horas"
+          },
+          "seguimientos_abiertos": {
+            "items": {
+              "$ref": "#/components/schemas/LlamadaOportunidad"
+            },
+            "type": "array",
+            "title": "Seguimientos Abiertos",
+            "description": "c) oportunidades en seguimiento_pendiente"
+          },
+          "visitas_sin_confirmar": {
+            "items": {
+              "$ref": "#/components/schemas/LlamadaVisita"
+            },
+            "type": "array",
+            "title": "Visitas Sin Confirmar",
+            "description": "d) visitas 'solicitada' que no son del próximo día laborable"
+          },
+          "visitas_proximo_laborable": {
+            "items": {
+              "$ref": "#/components/schemas/LlamadaVisita"
+            },
+            "type": "array",
+            "title": "Visitas Proximo Laborable",
+            "description": "e) visitas 'solicitada' o 'confirmada' del próximo día laborable (dia_visitas)"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "generado_en",
+          "dia_visitas",
+          "reglas",
+          "gates_sin_decision",
+          "seguimientos_por_abrir",
+          "seguimientos_abiertos",
+          "visitas_sin_confirmar",
+          "visitas_proximo_laborable"
+        ],
+        "title": "ListadoLlamadasResponse",
+        "description": "Respuesta 200 de GET /llamadas-del-dia. Las cinco listas existen\nSIEMPRE (vacías: []), nunca null."
+      },
+      "LlamadaFicha": {
+        "properties": {
+          "tipo_llamada": {
+            "$ref": "#/components/schemas/TipoLlamada"
+          },
+          "resultado": {
+            "$ref": "#/components/schemas/ResultadoLlamada"
+          },
+          "motivo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MotivoResultado"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fecha_registro": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Registro"
+          },
+          "fecha_visita": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha Visita"
+          },
+          "fecha_visita_cancelada": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha Visita Cancelada"
+          },
+          "informe": {
+            "type": "string",
+            "title": "Informe"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo_llamada",
+          "resultado",
+          "motivo",
+          "fecha_registro",
+          "fecha_visita",
+          "fecha_visita_cancelada",
+          "informe"
+        ],
+        "title": "LlamadaFicha",
+        "description": "El resultado de una llamada ya registrada, CON su informe (D26.2). Es\nla gran diferencia con GET /gate-avisos, que nunca devuelve el informe."
+      },
+      "LlamadaOportunidad": {
+        "properties": {
+          "oportunidad_id": {
+            "type": "integer",
+            "title": "Oportunidad Id"
+          },
+          "motivo": {
+            "$ref": "#/components/schemas/MotivoLlamada"
+          },
+          "tipo_reforma": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TipoReforma"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "solicitud": {
+            "$ref": "#/components/schemas/SolicitudLlamada"
+          },
+          "contacto": {
+            "$ref": "#/components/schemas/ContactoLlamada"
+          },
+          "fecha_presupuesto": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Presupuesto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "oportunidad_id",
+          "motivo",
+          "tipo_reforma",
+          "solicitud",
+          "contacto",
+          "fecha_presupuesto"
+        ],
+        "title": "LlamadaOportunidad",
+        "description": "Un elemento de los apartados a), b) y c): una oportunidad que llamar."
+      },
+      "LlamadaRegistrable": {
+        "properties": {
+          "tipo_llamada": {
+            "$ref": "#/components/schemas/TipoLlamada"
+          },
+          "resultados": {
+            "items": {
+              "$ref": "#/components/schemas/ResultadoLlamada"
+            },
+            "type": "array",
+            "title": "Resultados"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo_llamada",
+          "resultados"
+        ],
+        "title": "LlamadaRegistrable",
+        "description": "La llamada que se puede registrar AHORA para esta oportunidad (P9 del\nplan de resultados de llamadas): su tipo, deducido por la MISMA función\nque POST /resultados-llamada (app/services/tipo_llamada.py), y los\nresultados que admite. Con ella, el formulario de n8n sabe qué páginas\nenseñar sin copiar la deducción."
+      },
+      "LlamadaVisita": {
+        "properties": {
+          "oportunidad_id": {
+            "type": "integer",
+            "title": "Oportunidad Id"
+          },
+          "motivo": {
+            "$ref": "#/components/schemas/MotivoLlamada"
+          },
+          "tipo_reforma": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TipoReforma"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "solicitud": {
+            "$ref": "#/components/schemas/SolicitudLlamada"
+          },
+          "contacto": {
+            "$ref": "#/components/schemas/ContactoLlamada"
+          },
+          "estado_visita": {
+            "$ref": "#/components/schemas/EstadoVisitaListado"
+          },
+          "fecha_visita": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Visita"
+          },
+          "fecha_solicitud_visita": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Solicitud Visita"
+          },
+          "texto_cliente": {
+            "type": "string",
+            "title": "Texto Cliente"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "oportunidad_id",
+          "motivo",
+          "tipo_reforma",
+          "solicitud",
+          "contacto",
+          "estado_visita",
+          "fecha_visita",
+          "fecha_solicitud_visita",
+          "texto_cliente"
+        ],
+        "title": "LlamadaVisita",
+        "description": "Un elemento de los apartados d) y e): una visita por la que llamar."
+      },
+      "MotivoGate": {
+        "type": "string",
+        "enum": [
+          "cambios_estructurales",
+          "importe_superior_umbral",
+          "ambos"
+        ],
+        "title": "MotivoGate",
+        "description": "Motivos por los que un presupuesto necesita la aprobación de una\npersona (Gate HITL) antes de llegar al cliente.\n\nLos valores de la derecha están copiados del CHECK real\npresupuestos_motivo_gate_check de Supabase (docs/schema_actual.sql),\nno de la documentación. Si aquí se escribiera un valor que el CHECK\nno admite, el INSERT del presupuesto fallaría en la base de datos.\n\nVive en common.py, y no en estimates.py, por el mismo motivo que\nTipoReforma: lo van a necesitar dos dominios distintos. Hoy lo usa\ncalculate-estimate, que DECIDE el motivo, y mañana lo leerá POST\n/gate-decisions, que RESUELVE el Gate.\n\nCuando NO hay Gate no existe un cuarto valor \"ninguno\": el campo\nmotivo_gate vale None (NULL en la base de datos). Así \"no hay motivo\"\nse representa con la ausencia de valor, que es lo que significa, y\nno con un texto que habría que añadir también al CHECK."
+      },
+      "MotivoLlamada": {
+        "type": "string",
+        "enum": [
+          "gate_sin_decision",
+          "seguimiento_por_abrir",
+          "seguimiento_abierto",
+          "visita_sin_confirmar",
+          "visita_proximo_laborable"
+        ],
+        "title": "MotivoLlamada",
+        "description": "Por qué está cada elemento en la lista (D25.8 y P2 del plan): una\netiqueta fija por apartado, para que n8n pueda juntar los apartados en\nun solo email sin perder el motivo.\n\n(str, Enum): cada valor es también un texto normal, igual que\nTipoReforma en common.py."
+      },
+      "MotivoResultado": {
+        "type": "string",
+        "enum": [
+          "precio",
+          "plazo",
+          "no_contesta",
+          "proyecto_no_viable",
+          "otro",
+          "sin_decision"
+        ],
+        "title": "MotivoResultado",
+        "description": "El catálogo de motivos (CHECK chk_decisiones_gate_motivo, paso12)."
+      },
+      "MotivoSeguimiento": {
+        "type": "string",
+        "enum": [
+          "sin_respuesta_visita"
+        ],
+        "title": "MotivoSeguimiento",
+        "description": "Por qué se abre el seguimiento. En N0, UN solo valor (D25.13):\n'sin_decision_post_visita' queda para N1, así que cualquier otro valor,\ntambién ese, da 422 de Pydantic (P3 del plan, opción a).\n\n(str, Enum): cada valor es también un texto normal, que psycopg2 envía\na Postgres tal cual (mismo patrón que DecisionGate)."
+      },
+      "NivelAcabados": {
+        "type": "string",
+        "enum": [
+          "basico",
+          "medio",
+          "alto"
+        ],
+        "title": "NivelAcabados",
+        "description": "Niveles de acabados admitidos.\n\nMismo criterio que TipoReforma: valores verificados contra\ntarifas_base.nivel_acabados en Supabase. Son 'basico' (sin tilde),\n'medio' y 'alto'. La combinación de estos 3 niveles con los 5 tipos\nde reforma da las 15 filas de tarifas_base (12 hasta D56), que tiene además un\nUNIQUE (tipo_reforma, nivel_acabados) para que no haya duplicados."
+      },
+      "OrigenContacto": {
+        "type": "string",
+        "enum": [
+          "solicitud",
+          "no_disponible"
+        ],
+        "title": "OrigenContacto",
+        "description": "De dónde salen el nombre, el email y el teléfono del aviso (P1 del plan).\n\n(str, Enum): cada valor es también un texto normal, igual que\nTipoReforma en common.py."
+      },
+      "OtraOportunidad": {
+        "properties": {
+          "oportunidad_id": {
+            "type": "integer",
+            "title": "Oportunidad Id"
+          },
+          "tipo_reforma": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TipoReforma"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estado_oportunidad": {
+            "$ref": "#/components/schemas/EstadoOportunidad"
+          },
+          "fecha_solicitud": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Solicitud"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "oportunidad_id",
+          "tipo_reforma",
+          "estado_oportunidad",
+          "fecha_solicitud"
+        ],
+        "title": "OtraOportunidad",
+        "description": "Otra oportunidad del MISMO email (P6, opción a): lo justo para\nreconocer a un cliente que repite y abrir su ficha. Sin contacto."
+      },
+      "PlazoOrientativo": {
+        "properties": {
+          "obra_semanas": {
+            "$ref": "#/components/schemas/TramoSemanas"
+          },
+          "fabricacion_muebles_semanas": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TramoSemanas"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "obra_semanas",
+          "fabricacion_muebles_semanas"
+        ],
+        "title": "PlazoOrientativo",
+        "description": "Plazo orientativo de ejecución que el Agente 2 puede comunicar (D18.7;\nplan del Agente 2, Bloque B2). Solo existe para bano y cocina sin Gate\nni cambios estructurales; en cualquier otro caso, el campo\nplazo_orientativo de la respuesta es null. Lo calcula el backend\n(app/services/plazo_orientativo.py), nunca el agente."
+      },
+      "PresupuestoAviso": {
+        "properties": {
+          "fecha_presupuesto": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Presupuesto"
+          },
+          "motivo_gate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MotivoGate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "iva_pct_aplicado": {
+            "type": "string",
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Iva Pct Aplicado"
+          },
+          "importe_min_con_iva": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importe Min Con Iva"
+          },
+          "importe_max_con_iva": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importe Max Con Iva"
+          },
+          "importe_min_sin_iva": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importe Min Sin Iva"
+          },
+          "importe_max_sin_iva": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importe Max Sin Iva"
+          },
+          "umbral_gate_vigente": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Umbral Gate Vigente"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fecha_presupuesto",
+          "motivo_gate",
+          "iva_pct_aplicado",
+          "importe_min_con_iva",
+          "importe_max_con_iva",
+          "importe_min_sin_iva",
+          "importe_max_sin_iva",
+          "umbral_gate_vigente"
+        ],
+        "title": "PresupuestoAviso",
+        "description": "Los importes del presupuesto (decisión D4 del plan): ninguno inventado;\ncada uno sale de una columna o de una operación documentada."
+      },
+      "PresupuestoFicha": {
+        "properties": {
+          "fecha_presupuesto": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Presupuesto"
+          },
+          "motivo_gate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MotivoGate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "iva_pct_aplicado": {
+            "type": "string",
+            "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+            "title": "Iva Pct Aplicado"
+          },
+          "importe_min_con_iva": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importe Min Con Iva"
+          },
+          "importe_max_con_iva": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importe Max Con Iva"
+          },
+          "importe_min_sin_iva": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importe Min Sin Iva"
+          },
+          "importe_max_sin_iva": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Importe Max Sin Iva"
+          },
+          "umbral_gate_vigente": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Umbral Gate Vigente"
+          },
+          "requiere_aprobacion": {
+            "type": "boolean",
+            "title": "Requiere Aprobacion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fecha_presupuesto",
+          "motivo_gate",
+          "iva_pct_aplicado",
+          "importe_min_con_iva",
+          "importe_max_con_iva",
+          "importe_min_sin_iva",
+          "importe_max_sin_iva",
+          "umbral_gate_vigente",
+          "requiere_aprobacion"
+        ],
+        "title": "PresupuestoFicha",
+        "description": "Los 8 campos de PresupuestoAviso (heredados: se escriben una sola vez,\nallí) más \"si hubo Gate\". Hereda también extra=\"forbid\"."
+      },
+      "PresupuestoSesion": {
+        "properties": {
+          "existe": {
+            "type": "boolean",
+            "title": "Existe"
+          },
+          "requiere_aprobacion": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Requiere Aprobacion"
+          },
+          "motivo_gate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MotivoGate"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "existe",
+          "requiere_aprobacion",
+          "motivo_gate"
+        ],
+        "title": "PresupuestoSesion",
+        "description": "Resumen del presupuesto de un lead, tal como lo ve el router de n8n en\nGET /leads/session/{lead_token}.\n\nNO TIENE NINGÚN CAMPO DE IMPORTE, a propósito (D18.5: el Agente 2, el\nasesor, no debe tener las cifras). Es la segunda de dos barreras: la\nprimera es que la consulta de services/ no selecciona los importes. La\nsegunda es este esquema: FastAPI construye el JSON de la respuesta\nSOLO con los campos declarados en response_model, así que un importe\nno puede salir por este endpoint sin añadirlo también aquí.\n\nNingún campo tiene valor por defecto: services/ tiene que rellenar los\ntres siempre, también cuando no hay presupuesto."
+      },
+      "ReformaAviso": {
+        "properties": {
+          "tipo_reforma": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TipoReforma"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "m2": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "M2"
+          },
+          "nivel_acabados": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NivelAcabados"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "incluye_cambios_estructurales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incluye Cambios Estructurales"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tipo_reforma",
+          "m2",
+          "nivel_acabados",
+          "incluye_cambios_estructurales"
+        ],
+        "title": "ReformaAviso",
+        "description": "Los datos de la reforma que dieron lugar al presupuesto."
+      },
+      "ReglasListado": {
+        "properties": {
+          "horas_recordatorio_gate": {
+            "type": "integer",
+            "title": "Horas Recordatorio Gate"
+          },
+          "horas_seguimiento_presupuesto": {
+            "type": "integer",
+            "title": "Horas Seguimiento Presupuesto"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "horas_recordatorio_gate",
+          "horas_seguimiento_presupuesto"
+        ],
+        "title": "ReglasListado",
+        "description": "Los dos plazos usados en ESTA lista, leídos de reglas_negocio (P7)."
+      },
+      "ResultadoLlamada": {
+        "type": "string",
+        "enum": [
+          "visita_acordada",
+          "descartar",
+          "confirmar_hora",
+          "otra_hora",
+          "cliente_cancela"
+        ],
+        "title": "ResultadoLlamada",
+        "description": "Los cinco resultados (P5; CHECK chk_decisiones_gate_decision, paso12)."
+      },
+      "ResultadoLlamadaCreate": {
+        "properties": {
+          "oportunidad_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Oportunidad Id"
+          },
+          "resultado": {
+            "$ref": "#/components/schemas/ResultadoLlamada"
+          },
+          "fecha": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha"
+          },
+          "hora": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hora"
+          },
+          "motivo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MotivoResultado"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "informe": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Informe"
+          },
+          "direccion_obra": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DireccionObra"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "oportunidad_id",
+          "resultado",
+          "informe"
+        ],
+        "title": "ResultadoLlamadaCreate",
+        "description": "Cuerpo de POST /resultados-llamada. Lo envía el formulario de n8n que\nrellena administración, no un LLM: por eso SÍ lleva oportunidad_id."
+      },
+      "ResultadoLlamadaResponse": {
+        "properties": {
+          "llamada_id": {
+            "type": "integer",
+            "title": "Llamada Id"
+          },
+          "oportunidad_id": {
+            "type": "integer",
+            "title": "Oportunidad Id"
+          },
+          "tipo_llamada": {
+            "$ref": "#/components/schemas/TipoLlamada"
+          },
+          "resultado": {
+            "$ref": "#/components/schemas/ResultadoLlamada"
+          },
+          "motivo": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MotivoResultado"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "estado_oportunidad": {
+            "type": "string",
+            "title": "Estado Oportunidad"
+          },
+          "visita_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visita Id"
+          },
+          "fecha_visita": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha Visita"
+          },
+          "fecha_fin_visita": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fecha Fin Visita"
+          },
+          "visita_cancelada_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visita Cancelada Id"
+          },
+          "creado": {
+            "type": "boolean",
+            "title": "Creado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "llamada_id",
+          "oportunidad_id",
+          "tipo_llamada",
+          "resultado",
+          "motivo",
+          "estado_oportunidad",
+          "visita_id",
+          "fecha_visita",
+          "fecha_fin_visita",
+          "visita_cancelada_id",
+          "creado"
+        ],
+        "title": "ResultadoLlamadaResponse",
+        "description": "Respuesta de POST /resultados-llamada (plan, 2.5). NINGÚN campo de\nimporte, a propósito (segunda barrera, como en /visits)."
+      },
+      "SolicitudLlamada": {
+        "properties": {
+          "m2": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "M2"
+          },
+          "nivel_acabados": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NivelAcabados"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "incluye_cambios_estructurales": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incluye Cambios Estructurales"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "m2",
+          "nivel_acabados",
+          "incluye_cambios_estructurales"
+        ],
+        "title": "SolicitudLlamada",
+        "description": "Lo que pidió el cliente, en resumen (D26.1): de leads.datos_estructurados.\nEl MISMO objeto en los cinco apartados. Cada campo es null si su clave\nfalta en la solicitud: nunca se inventa un valor (D4).\n\nNo es ReformaAviso (la \"reforma\" de la ficha y de gate-avisos): esa trae\ntambién tipo_reforma, que el elemento ya tiene (P2 y P3 del plan)."
+      },
+      "TipoLlamada": {
+        "type": "string",
+        "enum": [
+          "gate",
+          "seguimiento",
+          "confirmacion_visita"
+        ],
+        "title": "TipoLlamada",
+        "description": "Los tres tipos de llamada (D25.9). Los mismos valores que el CHECK\nchk_decisiones_gate_tipo_llamada (paso12): si se añade uno aquí, allí\ntambién. Lo usan también la ficha y su llamada_registrable."
+      },
+      "TipoReforma": {
+        "type": "string",
+        "enum": [
+          "bano",
+          "cocina",
+          "integral_vivienda",
+          "parcial_acabados",
+          "pintura"
+        ],
+        "title": "TipoReforma",
+        "description": "Tipos de reforma admitidos.\n\n¡OJO! Los valores de la derecha NO son decorativos: son exactamente\nlos que están almacenados en la columna tarifas_base.tipo_reforma de\nSupabase, verificados con una consulta real (SELECT DISTINCT), no\ncopiados de la documentación. La tabla tiene además un CHECK que\nsolo admite estas cinco categorías (la quinta, 'pintura', desde D56 y\nla migración paso19).\n\nPor eso van SIN eñe y SIN tildes: en la base de datos es 'bano', no\n'baño'. Si aquí escribiéramos 'baño', el lead se guardaría sin error\n(la columna oportunidades.tipo_reforma no tiene CHECK), pero después\ncalculate-estimate buscaría 'baño' en tarifas_base, no encontraría\ntarifa, y TODOS los leads de baño acabarían marcados como\n'requiere_revision' por un fallo imposible de ver a simple vista.\n\nHeredamos de (str, Enum) y no solo de Enum. Eso hace que cada miembro\nSEA además un texto de Python de pleno derecho: se puede comparar con\n\"bano\", psycopg2 lo envía a Postgres como texto sin conversión\nmanual, y FastAPI lo escribe en el JSON como \"bano\" y no como un\nobjeto raro. Python 3.12 ofrece también StrEnum, que hace algo muy\nparecido; se usa (str, Enum) porque es la forma que aparece en la\ninmensa mayoría de la documentación y los ejemplos que vas a\nencontrar mientras aprendes."
+      },
+      "TramoSemanas": {
+        "properties": {
+          "min": {
+            "type": "integer",
+            "title": "Min"
+          },
+          "max": {
+            "type": "integer",
+            "title": "Max"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "min",
+          "max"
+        ],
+        "title": "TramoSemanas",
+        "description": "Un tramo de plazo orientativo, en semanas enteras: de min a max."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VisitaCreate": {
+        "properties": {
+          "lead_token": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Lead Token"
+          },
+          "fecha": {
+            "type": "string",
+            "format": "date",
+            "title": "Fecha"
+          },
+          "hora": {
+            "type": "string",
+            "format": "time",
+            "title": "Hora"
+          },
+          "texto_cliente": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Texto Cliente"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lead_token",
+          "fecha",
+          "hora",
+          "texto_cliente"
+        ],
+        "title": "VisitaCreate",
+        "description": "Cuerpo de POST /visits.\n\nNUNCA lleva oportunidad_id (ni ningún otro identificador): un LLM no\ndebe aportar identificadores (mismo motivo que la Adenda 1.1a). El\nbackend encuentra la oportunidad a partir de lead_token, que añade n8n\n(es el sessionId del chat), no el agente."
+      },
+      "VisitaFicha": {
+        "properties": {
+          "estado_visita": {
+            "$ref": "#/components/schemas/EstadoVisita"
+          },
+          "fecha_visita": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Visita"
+          },
+          "fecha_solicitud_visita": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Solicitud Visita"
+          },
+          "texto_cliente": {
+            "type": "string",
+            "title": "Texto Cliente"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "estado_visita",
+          "fecha_visita",
+          "fecha_solicitud_visita",
+          "texto_cliente"
+        ],
+        "title": "VisitaFicha",
+        "description": "Una visita de la oportunidad, en cualquier estado (también canceladas)."
+      },
+      "VisitaModificable": {
+        "properties": {
+          "fecha_visita": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Visita"
+          },
+          "acciones": {
+            "items": {
+              "$ref": "#/components/schemas/AccionCambioVisita"
+            },
+            "type": "array",
+            "title": "Acciones"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fecha_visita",
+          "acciones"
+        ],
+        "title": "VisitaModificable",
+        "description": "D46: la visita confirmada que se puede cambiar o cancelar AHORA, para la\npantalla de llamadas (como llamada_registrable). Solo existe si la\noportunidad está en 'visita_agendada' y su visita confirmada es futura\n(la MISMA condición que POST /cambios-visita: motivo_no_modificable de\napp/services/cambios_visita_service.py). Sin id de visita (H-D46-3)."
+      },
+      "VisitaResponse": {
+        "properties": {
+          "visita_id": {
+            "type": "integer",
+            "title": "Visita Id"
+          },
+          "estado": {
+            "type": "string",
+            "title": "Estado"
+          },
+          "fecha_propuesta": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Propuesta"
+          },
+          "fecha_fin_visita": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Fecha Fin Visita"
+          },
+          "sustituye_a": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sustituye A"
+          },
+          "creado": {
+            "type": "boolean",
+            "title": "Creado"
+          }
+        },
+        "type": "object",
+        "required": [
+          "visita_id",
+          "estado",
+          "fecha_propuesta",
+          "fecha_fin_visita",
+          "sustituye_a",
+          "creado"
+        ],
+        "title": "VisitaResponse",
+        "description": "Respuesta de POST /visits.\n\nNO TIENE NINGÚN CAMPO DE IMPORTE, a propósito (D18.5). Es la segunda\nde dos barreras, como en GET /leads/session: la consulta de services/\nno lee los importes, y FastAPI construye el JSON SOLO con los campos\ndeclarados aquí."
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Webhook-Secret"
+      },
+      "GateSecret": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Gate-Secret"
+      }
+    }
+  }
+}
