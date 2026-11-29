@@ -289,7 +289,7 @@ sección 8 de la Adenda.
 ----------------------------------------
 presupuestos.importe_max es NUMERIC(10,2): como máximo 99.999.999,99.
 LeadCreate valida m2 > 0, pero no le pone tope. Con integral_vivienda
-alto (1.350 €/m²) y el 15 %, se desborda a partir de unos 64.000 m². En
+alto ([PRECIO] €/m²) y el 15 %, se desborda a partir de unos [M2] m². En
 ese caso el INSERT falla, la transacción se deshace entera y el cliente
 recibe el 500 genérico del manejador global. Arreglarlo es un cambio de
 POST /leads (le=... en m2), fuera de este bloque. Se anota como
@@ -754,17 +754,17 @@ BLOQUE 2 — Esquemas y servicio
   luego contra la BD. Valores esperados calculados con Decimal en esta
   sesión:
     calcular_importes:
-      bano medio (1150.00), 6 m², sin estructural -> 6900.00 / 7935.00
-      bano medio, 6 m², con estructural (+600)    -> 7500.00 / 8625.00
-      integral medio (800.00), 80 m², sin         -> 64000.00 / 73600.00
-      integral medio, 80 m², con                  -> 64600.00 / 74290.00
-      bano medio, 8.7 m² (trampa del float)       -> 10005.00 / 11505.75
-      cocina basico (650.00), 8.333 m² (redondeo) -> 5416.45 / 6228.92
+      bano medio ([PRECIO]), 6 m², sin estructural -> [IMPORTE] / [IMPORTE]
+      bano medio, 6 m², con estructural (+600)    -> [IMPORTE] / [IMPORTE]
+      integral medio ([PRECIO]), 80 m², sin       -> [IMPORTE] / [IMPORTE]
+      integral medio, 80 m², con                  -> [IMPORTE] / [IMPORTE]
+      bano medio, 8.7 m² (trampa del float)       -> [IMPORTE] / [IMPORTE]
+      cocina basico ([PRECIO]), 8.333 m² (redondeo) -> [IMPORTE] / [IMPORTE]
     evaluar_gate (umbral 10000.00):
-      7935.00  sin   -> None
-      8625.00  con   -> cambios_estructurales
-      73600.00 sin   -> importe_superior_umbral
-      74290.00 con   -> ambos
+      [IMPORTE]  sin   -> None
+      [IMPORTE]  con   -> cambios_estructurales
+      [IMPORTE]  sin   -> importe_superior_umbral
+      [IMPORTE]  con   -> ambos
       10000.00 sin   -> None (límite exacto: ">" no salta)
       10000.01 sin   -> importe_superior_umbral
     ocultar_importes_para_agente: null con cambios_estructurales y con

@@ -926,7 +926,7 @@ Detalle: docs/Umbral_Gate_por_Categoria_D9_final.txt. El umbral de
 parcial_acabados (10.000 EUR) quedo CERRADO el 2026-09-20 (paso5): ya no
 hay ningun umbral provisional. Defecto operativo abierto, anotado en
 D10: nada impide tecnicamente un parcial_acabados de superficie grande
-(70 m2 en nivel medio dan 22.540 EUR), que activaria el Gate.
+(70 m2 en nivel medio dan [IMPORTE]), que activaria el Gate.
 
 Tope de superficie (2026-09-20): m2 acotado a 0 < m2 <= 500 con defensa
 doble (Decimal con le=MAX_M2_LEAD en LeadCreate, y CHECK

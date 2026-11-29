@@ -56,7 +56,7 @@ diferencia. Un mismo umbral significa cosas muy distintas según la
 categoría. Con los datos reales:
 
   cocina / medio, 10 m² (tamaño típico):
-      1.000 × 10 × 1,15 = 11.500 €  -> SUPERABA los 10.000 €
+      [PRECIO] × 10 × 1,15 = [IMPORTE]  -> SUPERABA los 10.000 €
       ... pese a que la propia ficha de esa tarifa declara que no
       debería activar el Gate en tamaño típico.
 
@@ -351,11 +351,11 @@ casos afectados:
 
 CASOS NUEVOS añadidos para que no se pierda cobertura:
 
-  B6b — baño medio, 12 m²: 1.150 × 12 = 13.800; × 1,15 = 15.870 € >
+  B6b — baño medio, 12 m²: [PRECIO] × 12 = [IMPORTE]; × 1,15 = [IMPORTE] >
         13.000 -> Gate por importe. Sin este caso, después de D9 no
         quedaría ninguna prueba de Gate por importe en baño.
   B12 — cocina medio, 10 m² (el caso de negocio que motivó D9):
-        11.500 € -> SIN Gate. Antes lo habría activado.
+        [IMPORTE] -> SIN Gate. Antes lo habría activado.
   evaluar_gate: cuatro casos nuevos con umbral 13.000 €, incluidos los
         límites exactos 13.000,00 (no salta) y 13.000,01 (salta).
   check_calculate_estimate_http.py, H6b — la misma cocina de 10 m²,
@@ -364,7 +364,7 @@ CASOS NUEVOS añadidos para que no se pierda cobertura:
 CASOS REVISADOS QUE NO CAMBIAN:
   - Todo lo que usa integral_vivienda (B4, B5, y los casos "umbral" y
     "ambos" del script MCP): su umbral sigue en 10.000 €.
-  - Baño de 6 m² con cambios estructurales (8.625 €): su motivo era y
+  - Baño de 6 m² con cambios estructurales ([IMPORTE]): su motivo era y
     sigue siendo 'cambios_estructurales', porque no llegaba al umbral ni
     antes ni ahora.
   - Todos los casos de autenticación, validación, idempotencia,
@@ -402,16 +402,16 @@ CASOS REVISADOS QUE NO CAMBIAN:
 8.3 check_estimate_service.py — 107/107
   (antes de D9 eran 83; los 24 nuevos son los casos de la sección 7.)
   Salida del log de B1, que demuestra el cambio:
-    {'m2': '6.0', 'precio_m2': '1150.00', 'umbral_gate': '13000.00',
+    {'m2': '6.0', 'precio_m2': '[PRECIO]', 'umbral_gate': '13000.00',
      'umbral_provisional': False, 'margen_empresa_pct': '15.00',
-     'recargo_informe_tecnico': '600.00', 'importe_min': '6900.00',
-     'importe_max': '7935.00', 'motivo_gate': None,
+     'recargo_informe_tecnico': '600.00', 'importe_min': '[IMPORTE]',
+     'importe_max': '[IMPORTE]', 'motivo_gate': None,
      'estado': 'presupuesto_enviado', ...}
 
 8.4 check_calculate_estimate_http.py — 21/21 (antes 20)
   H6b, salida real:
     200 {'presupuesto_id': 39, 'oportunidad_id': 83,
-         'importe_min': '10000.00', 'importe_max': '11500.00',
+         'importe_min': '[IMPORTE]', 'importe_max': '[IMPORTE]',
          'motivo_gate': None, 'requiere_aprobacion': False,
          'status': 'presupuesto_enviado', 'creado': True}
 
@@ -504,7 +504,7 @@ EL UMBRAL DE parcial_acabados YA ESTÁ CERRADO (actualizado el
   defecto operativo que anota D10. "Si el alcance crece, deja de ser
   parcial_acabados" es una definición de negocio, no una restricción
   técnica. Nada impide hoy crear un lead de parcial_acabados con 70 m²
-  (22.540 € en nivel medio), que con este umbral activaría el Gate HITL.
+  ([IMPORTE] en nivel medio), que con este umbral activaría el Gate HITL.
   La mejora pendiente es un tope de m² por categoría, o un flujo de
   captura que no ofrezca esta categoría para una vivienda completa.
 

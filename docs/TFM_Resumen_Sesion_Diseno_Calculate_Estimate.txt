@@ -122,10 +122,10 @@ sesión, fuera del repositorio.
   - Datos reales de reglas_negocio: umbral 10000.00, margen 15.00,
     recargo 600.00, dias_espera 5.00, max_fotos 5.00.
   - Datos reales de tarifas_base: las 12 combinaciones existen (por
-    ejemplo bano medio 1150.00, integral_vivienda medio 800.00).
+    ejemplo bano medio [PRECIO], integral_vivienda medio [PRECIO]).
   - Importes esperados para el plan, calculados con Decimal: por
-    ejemplo bano medio 6 m² con estructural -> 7500.00 / 8625.00;
-    8.333 m² de cocina basico -> 5416.45 / 6228.92.
+    ejemplo bano medio 6 m² con estructural -> [IMPORTE] / [IMPORTE];
+    8.333 m² de cocina basico -> [IMPORTE] / [IMPORTE].
   - Búsqueda de la sección 1.1 de la Adenda en disco, en las tres
     ramas, en el stash y en C:\Proyectos: no existía en ese momento
     (ver 3.2).

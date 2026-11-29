@@ -331,7 +331,7 @@ DOCUMENTACIÓN
 
 Ejemplo: baño, calidad media, 6 m², CON cambios estructurales.
 Datos reales de la base de datos:
-  tarifas_base (bano, medio).precio_m2    = 1150.00
+  tarifas_base (bano, medio).precio_m2    = [PRECIO]
   reglas_negocio.recargo_informe_tecnico  = 600.00
   reglas_negocio.margen_empresa_pct       = 15.00
   reglas_negocio.umbral_aprobacion_manual = 10000.00
@@ -359,12 +359,12 @@ abre UNA transacción y:
       JOIN).
   4.2 No tiene presupuesto, así que no es un reintento. Sigue.
   4.3 Está en 'nueva', así que puede calcularse. Sigue.
-  4.4 Consulta 2 (tarifa + 3 reglas de una vez): 1150.00, 15.00, 600.00
+  4.4 Consulta 2 (tarifa + 3 reglas de una vez): [PRECIO], 15.00, 600.00
       y 10000.00. No falta nada.
   4.5 Cálculo:
-        importe_min = 1150.00 × 6.0 + 600.00        = 7500.00
-        importe_max = 7500.00 × (1 + 15.00 / 100)   = 8625.00
-        Gate: estructural=sí, 8625.00 > 10000.00 no
+        importe_min = [PRECIO] × 6.0 + 600.00       = [IMPORTE]
+        importe_max = [IMPORTE] × (1 + 15.00 / 100) = [IMPORTE]
+        Gate: estructural=sí, [IMPORTE] > 10000.00 no
               -> motivo 'cambios_estructurales'
         requiere_aprobacion = True
         nuevo estado = 'pendiente_aprobacion'
@@ -385,7 +385,7 @@ PASO 5 — La tool aplica ocultar_importes_para_agente. Como el motivo es
 (Salida real de check_mcp_calculate_estimate.py.)
 
 La MISMA oportunidad pedida por la puerta REST devolvería los importes
-"7500.00" y "8625.00". En la tabla presupuestos están guardados en
+"[IMPORTE]" y "[IMPORTE]". En la tabla presupuestos están guardados en
 cualquier caso (comprobado).
 
 PASO 6 — Si el agente (o n8n) repite la llamada: la consulta 1 ya
@@ -830,8 +830,8 @@ Añadidas durante la implementación, para ganar eficiencia:
   (sí con fastmcp.Client, que habla el mismo protocolo).
 - Con umbral 10.000 € evaluado sobre importe_max, casi cualquier
   integral_vivienda de tamaño normal pasa por aprobación humana (por
-  ejemplo, integral básico: 500 × 1,15 = 575 €/m² de importe_max, así
-  que se supera el umbral a partir de unos 17,4 m²). No es un error;
+  ejemplo, integral básico: [PRECIO] × 1,15 = [PRECIO] €/m² de importe_max, así
+  que se supera el umbral a partir de unos [M2] m²). No es un error;
   conviene saberlo para la demo y la defensa.
 - Documentos con frases ya desactualizadas, no tocados en este bloque:
   Notas_Tecnicas_N0 nota B ("gate-decisions y visits serán los primeros

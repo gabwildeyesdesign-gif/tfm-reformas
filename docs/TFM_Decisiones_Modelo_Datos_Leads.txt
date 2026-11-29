@@ -521,9 +521,9 @@ típico de baño y 10 m² como tamaño típico de cocina (cifras estándar
 del sector, no verificadas contra histórico propio porque el sistema
 aún no tiene volumen real de leads):
 
-  bano/medio    (6 m² típico):  1.150 × 6 × 1,15  =  7.935 €
+  bano/medio    (6 m² típico):  [PRECIO] × 6 × 1,15  =  [IMPORTE]
                                 -> bajo el umbral. Cumple lo declarado.
-  cocina/medio  (10 m² típico): 1.000 × 10 × 1,15 = 11.500 €
+  cocina/medio  (10 m² típico): [PRECIO] × 10 × 1,15 = [IMPORTE]
                                 -> SOBRE el umbral. NO cumple lo
                                    declarado en su propia fila.
 
@@ -571,8 +571,8 @@ negocio distintos a la vez.
 
   bano / cocina -> 13.000 €.
       Es el valor mínimo que devuelve a cocina/medio (10 m² típico,
-      11.500 € con la tarifa actual) a estar bajo el umbral con un
-      margen operativo razonable (punto de corte 11,30 m², 1,3 m² de
+      [IMPORTE] con la tarifa actual) a estar bajo el umbral con un
+      margen operativo razonable (punto de corte [M2] m², [M2] m² de
       margen sobre el típico -no se ajusta al límite exacto, que
       dejaría el resultado demasiado sensible a variaciones normales
       de superficie-), sin subir tanto que bano/alto deje de cumplir su
@@ -607,7 +607,7 @@ negocio distintos a la vez.
       definición una intervención puntual, y bajo esa definición
       10.000 € es un techo razonable. D10 recoge además el defecto
       operativo que esto deja abierto (nada impide técnicamente crear un
-      parcial_acabados de 70 m², 22.540 € en nivel medio). Tras el
+      parcial_acabados de 70 m², [IMPORTE] en nivel medio). Tras el
       cierre no queda ningún umbral provisional en el sistema:
       umbrales_gate.provisional = false en las cuatro filas
       (scripts/migraciones_ejecutadas/paso5_cerrar_umbral_parcial_acabados.py).
@@ -721,7 +721,7 @@ DEFECTO OPERATIVO SIN RESOLVER: la regla "si crece, deja de ser
 parcial_acabados" es una definición de negocio, no una restricción
 técnica. Nada en el esquema ni en el código impide hoy crear un lead
 con tipo_reforma='parcial_acabados' y una superficie grande (verificado:
-70 m² en nivel medio ya da 22.540 €, muy por encima del umbral). Queda
+70 m² en nivel medio ya da [IMPORTE], muy por encima del umbral). Queda
 como mejora pendiente: un tope de m² específico para esta categoría, o
 que el futuro flujo guiado (D10) impida estructuralmente ofrecerla para
 una vivienda completa.
