@@ -9,6 +9,33 @@ caso a revisión humana, ofrecer horas libres y confirmar una visita).
 > prueba. Los flujos de `n8n/` están saneados: no llevan dominios, chats de Telegram, emails reales, identificadores
 > de webhook ni ids de credenciales.
 
+## Para el tutor: dónde está cada entregable
+
+| Entregable del TFM | Dónde |
+|---|---|
+| Process Design Document (PDD) | [`docs/pdd/`](docs/pdd/) |
+| Vídeo de demostración | [ENLACE AL VÍDEO] |
+| Exportación de los flujos de n8n | [`n8n/`](n8n/) (11 flujos saneados y guía de importación) |
+| Scripts y código | [`app/`](app/) (backend FastAPI + MCP), [`scripts/`](scripts/) (pruebas del backend), [`pruebas_conversacionales/`](pruebas_conversacionales/) (suite de Python), [`n8n/codigo/`](n8n/codigo/) |
+| Prompts de los agentes | [`prompts/`](prompts/) |
+| Documentación de las APIs | [`docs/api/`](docs/api/) |
+| Diagramas (BPMN AS-IS y TO-BE, arquitectura) | [`docs/diagramas/`](docs/diagramas/) |
+| Evidencias de las pruebas | [`docs/evidencias/`](docs/evidencias/) |
+
+El índice completo de la documentación está en [`docs/README.md`](docs/README.md).
+
+## Plataformas combinadas
+
+| Plataforma | Para qué se usa |
+|---|---|
+| n8n | Orquestación: chat, agentes de IA, webhooks, subflujos, avisos y tareas programadas |
+| OpenAI | Modelo de lenguaje de los dos agentes |
+| Python (FastAPI y fastmcp) | Lógica de negocio determinista, con una API REST y un servidor MCP en el mismo proceso |
+| Supabase (PostgreSQL) | Datos del negocio y reglas de negocio |
+| Google (Gmail y Calendar) y Telegram | Emails, agenda de visitas y avisos |
+| Lovable | Web pública de la empresa, con el enlace al chat y la política de privacidad |
+| ngrok | Publicación de la instalación local |
+
 ## Qué hace, de extremo a extremo
 
 - **Captura con un agente y confirmación por código.** En el chat público (n8n), el Agente 1 recoge los datos de la
@@ -137,5 +164,5 @@ Limitaciones principales (detalle en la memoria y en `docs/Adenda_Decisiones_N0_
 
 ## Licencia y autoría
 
-Autora: [NOMBRE] · Trabajo Fin de Máster, EBIS, noviembre de 2026.
+Autora: Gabriela Gomez Martin · Trabajo Fin de Máster, EBIS, noviembre de 2026.
 Código publicado con licencia **MIT** (ver `LICENSE`). La empresa, los datos y los casos de prueba son ficticios.
