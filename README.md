@@ -13,7 +13,7 @@ caso a revisión humana, ofrecer horas libres y confirmar una visita).
 
 | Entregable del TFM | Dónde |
 |---|---|
-| Process Design Document (PDD) | [`docs/pdd/`](docs/pdd/) |
+| Process Design Document (PDD) | [`docs/pdd/PDD_Reformas_Amedida_N0.pdf`](docs/pdd/PDD_Reformas_Amedida_N0.pdf) |
 | Vídeo de demostración | [ENLACE AL VÍDEO] |
 | Exportación de los flujos de n8n | [`n8n/`](n8n/) (11 flujos saneados y guía de importación) |
 | Scripts y código | [`app/`](app/) (backend FastAPI + MCP), [`scripts/`](scripts/) (pruebas del backend), [`pruebas_conversacionales/`](pruebas_conversacionales/) (suite de Python), [`n8n/codigo/`](n8n/codigo/) |

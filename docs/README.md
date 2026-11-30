@@ -4,9 +4,7 @@
 
 ## 1. PDD (Process Design Document)
 
-- [`pdd/`](pdd/): el PDD de la fase N0, con su arquitectura, reglas de negocio, roles de los agentes, flujo paso a paso, ficha de cada flujo, excepciones y plan de pruebas.
-  - [`PDD_Reformas_Amedida_N0.md`](pdd/PDD_Reformas_Amedida_N0.md): versión Markdown, con las figuras de [`pdd/figuras/`](pdd/figuras/).
-  - [`PDD_Reformas_Amedida_N0.pdf`](pdd/PDD_Reformas_Amedida_N0.pdf): versión PDF.
+- [`PDD_Reformas_Amedida_N0.pdf`](pdd/PDD_Reformas_Amedida_N0.pdf): el PDD en PDF (anexo 4 de la memoria) de la fase N0, con su arquitectura, reglas de negocio, roles de los agentes, flujo paso a paso, ficha de cada flujo, excepciones y plan de pruebas.
 
 ## 2. Diagramas
 
