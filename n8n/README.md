@@ -58,6 +58,8 @@ Flujos retirados; se conservan como histórico del diseño: `WF_formulario_gate.
 
 `verificar_visita.js` es el código del nodo (el mismo que el del flujo); `probar2.js`, 13 casos sin red (`node probar2.js`); `replay.js`, la repetición de la decisión del nodo sobre las salidas reales de la prueba 207.
 
+`replay.js` repitió la decisión de la primera versión del nodo sobre los resultados de la batería de evidencia del asesor; necesita su CSV, que no está publicado, y no vale para la versión actual del nodo, que comprueba `probar2.js`.
+
 ## Cómo importar
 
 n8n → **Create Workflow** → "…" → **Import from File** → elegir el JSON → asignar las credenciales en los nodos
